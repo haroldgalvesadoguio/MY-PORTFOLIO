@@ -23,7 +23,7 @@ html,body{margin:0;min-height:100%;background:#3a4937;color:#f4f3ef;font-family:
     const parts=await Promise.all(urls.map(async url=>{
       const response=await fetch(url,{cache:'no-cache'});
       if(!response.ok) throw new Error('Could not load '+url+' ('+response.status+').');
-      return (await response.text()).replace(/\\s/g,'');
+      return (await response.text()).replaceAll(' ','').replaceAll('\\n','').replaceAll('\\r','').replaceAll('\\t','');
     }));
     const binary=atob(parts.join(''));
     const bytes=new Uint8Array(binary.length);
