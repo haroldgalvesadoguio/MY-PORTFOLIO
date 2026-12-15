@@ -2,129 +2,877 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#263d2d">
-<title>Automation Systems — Harold Breint</title>
+<meta name="theme-color" content="#3a4937">
+<title>Web Management — Harold Breint</title>
+<meta name="description" content="Harold Breint's warehouse automation systems, productivity dashboards, quality-control tools, and operational workflows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--forest:#263d2d;--forest2:#314b38;--peach:#efb18d;--cream:#edf0e4;--muted:#c3cbb8;--line:rgba(237,240,228,.24);--orange:#eea477}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--forest);color:var(--cream);font-family:Inter,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
-.hero{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 60% 52%,rgba(154,181,132,.19),transparent 42%),linear-gradient(120deg,#24392a,#304936 55%,#263b2d)}
-.brand{position:absolute;z-index:8;left:38px;top:30px;font-size:12px;line-height:1.12;font-weight:800;letter-spacing:-.2px}
-.hero-title{position:absolute;z-index:1;left:21%;top:34%;font:clamp(64px,12vw,184px)/.84 Georgia,serif;letter-spacing:-.065em;color:rgba(14,31,19,.42);pointer-events:none}
-.hero-title span{display:block;margin-left:7vw}
-.login-panel{position:absolute;z-index:6;left:7%;top:32%;width:min(260px,28vw);padding:18px 19px 15px;border:1px solid var(--line);background:rgba(225,235,218,.045);backdrop-filter:blur(8px);box-shadow:0 15px 40px rgba(0,0,0,.06)}
-.eyebrow{font-size:9px;font-weight:900;letter-spacing:2px;color:#d1d9c8;margin-bottom:16px}
-.login-panel input{width:100%;padding:10px 2px;border:0;border-bottom:1px solid rgba(235,240,226,.45);background:transparent;color:var(--cream);outline:none;font-size:11px;margin-bottom:8px}
-.login-panel input::placeholder{color:rgba(237,240,228,.72)}
-.signin{width:100%;border:0;border-bottom:1px solid rgba(235,240,226,.35);padding:12px 4px 11px;background:transparent;color:white;font-size:9px;font-weight:900;letter-spacing:1.4px;cursor:pointer}
-.intro{position:absolute;z-index:6;left:7%;top:64%;width:min(260px,29vw);font-size:11px;line-height:1.65;color:#e0e6d8}
-.intro:before{content:"";display:block;width:15px;height:1px;background:#edf0e4;margin-bottom:13px}
-.cta{position:absolute;z-index:9;left:16.5%;top:72%;padding:8px 0;border:0;border-bottom:1px solid rgba(239,240,226,.65);background:none;color:#fff;font-size:12px;font-weight:900;cursor:pointer}
-.stage{position:absolute;z-index:3;left:50%;top:51%;width:min(100%,1100px);height:min(72vh,630px);transform:translate(-50%,-50%);perspective:1400px;perspective-origin:50% 50%;touch-action:pan-y}
-.scene{position:absolute;inset:0;transform-style:preserve-3d}
-.center-logo{position:absolute;left:50%;top:51%;width:clamp(190px,25vw,330px);height:clamp(220px,31vw,365px);transform:translate(-50%,-50%);z-index:4;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 24px 28px rgba(0,0,0,.23))}
-.center-logo img{width:100%;height:100%;object-fit:contain}
-.orbit{position:absolute;left:50%;top:51%;transform-style:preserve-3d}
-.orbit-card{position:absolute;left:-130px;top:-79px;width:260px;height:158px;border:1px solid rgba(237,240,228,.35);border-top:2px solid var(--peach);background:rgba(29,48,35,.86);box-shadow:0 22px 55px rgba(0,0,0,.27);overflow:hidden;backdrop-filter:blur(8px);cursor:pointer;transform-style:preserve-3d;transition:border-color .2s,filter .2s}
-.orbit-card:hover,.orbit-card:focus-visible{border-color:#fff;filter:brightness(1.13);outline:none}
-.orbit-card img{display:block;width:100%;height:100%;object-fit:cover;opacity:.84}
-.orbit-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,31,21,.8),rgba(17,31,21,.12) 85%),linear-gradient(0deg,rgba(17,31,21,.55),transparent 70%)}
-.card-label{position:absolute;z-index:2;left:14px;bottom:13px;right:10px;text-align:left}
-.card-label small{display:block;font-size:7px;letter-spacing:1.7px;font-weight:900;color:#e4c3a9;margin-bottom:5px}
-.card-label strong{font:19px/1.05 Georgia,serif;font-weight:400;color:#f3f1e8}
-.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:rgba(232,238,222,.65);font-size:8px;letter-spacing:2px;z-index:5}
-.bottom-mark{position:absolute;bottom:13px;left:0;right:0;text-align:center;font:11px Georgia,serif;letter-spacing:2px;color:rgba(243,243,230,.8);z-index:7}
-.projects{background:#f0f1ec;color:#26332a;padding:100px max(6vw,24px) 90px}
-.section-head{max-width:1200px;margin:0 auto 30px;display:flex;justify-content:space-between;align-items:end;gap:20px}
-.section-head small{font-size:9px;letter-spacing:2px;font-weight:900;color:#73816e}
-.section-head h2{font:clamp(36px,6vw,70px)/.95 Georgia,serif;font-weight:400;margin:10px 0 0;letter-spacing:-2px}
-.section-head p{max-width:330px;font-size:12px;line-height:1.6;color:#647064}
-.project-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.project{background:#fff;border:1px solid #dce1d8;min-width:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
-.project:hover{transform:translateY(-4px);box-shadow:0 18px 35px rgba(31,49,35,.12)}
-.project img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#dfe5dc}
-.project-info{padding:15px}
-.project-info small{font-size:8px;font-weight:900;letter-spacing:1.4px;color:#839080}
-.project-info h3{font:21px Georgia,serif;font-weight:400;margin:8px 0}
-.project-info p{font-size:11px;line-height:1.55;color:#697469;min-height:35px}
-.project-info a{display:inline-block;margin-top:5px;font-size:9px;font-weight:900;letter-spacing:1.1px;border-bottom:1px solid #263d2d;padding-bottom:4px}
-.detail{display:none;max-width:1200px;margin:20px auto 0;background:#fff;padding:20px;border:1px solid #dce1d8}
-.detail.open{display:block}.detail h3{font:28px Georgia,serif;font-weight:400;margin:0 0 8px}.detail p{font-size:12px;color:#667164}
-.footer{background:#203326;color:#cbd4c5;text-align:center;padding:28px;font-size:9px;letter-spacing:.6px}
-@media(max-width:760px){
- .hero{min-height:900px}.brand{left:22px;top:20px}.hero-title{left:8%;top:22%;font-size:clamp(56px,16vw,106px)}.hero-title span{margin-left:5vw}
- .login-panel{left:22px;top:37%;width:220px}.intro{left:22px;top:64%;width:220px}.cta{left:22px;top:76%}
- .stage{top:49%;height:390px;width:100%;opacity:.82}.center-logo{top:52%;width:190px;height:235px}.orbit-card{width:180px;height:112px;left:-90px;top:-56px}.card-label{left:9px;bottom:8px}.card-label strong{font-size:15px}
- .hint{bottom:26px;font-size:7px}.bottom-mark{bottom:8px}
- .projects{padding:65px 18px}.section-head{display:block}.section-head p{margin-top:16px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.project-info{padding:10px}.project-info h3{font-size:17px}.project-info p{font-size:10px}
+html{scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:#263d30;color:#f4f3ef;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+#viewerIntro.public-intro-screen{position:relative!important;inset:auto!important;width:100%;height:100vh;height:100svh;min-height:620px;overflow:hidden!important;padding:0!important;background:radial-gradient(circle at 52% 45%,#586d54 0%,#3a4937 100%)!important;color:#f4f3ef!important;isolation:isolate}
+#viewerIntro.public-intro-screen{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;display:block!important;overflow:hidden!important;padding:0!important;background:radial-gradient(circle at 52% 45%,#586d54 0%,#3a4937 100%)!important;color:#f4f3ef!important;isolation:isolate}
+#webManagementScene{position:fixed;inset:0;z-index:0}#webManagementScene canvas{display:block;width:100%;height:100%;touch-action:none}
+#viewerIntro .vignette{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle,transparent 52%,rgba(18,24,17,.48) 100%)}
+#viewerIntro .brand-logo{position:fixed;top:36px;left:42px;z-index:20;font-size:13px;font-weight:700;line-height:1.15;letter-spacing:.3px;color:#f4f3ef;pointer-events:none}
+#viewerIntro .hero-bg-title{position:fixed;top:46%;left:48%;transform:translate(-50%,-50%);font-family:'Playfair Display',Georgia,serif;font-size:clamp(74px,10.5vw,148px);font-weight:700;line-height:.92;letter-spacing:-.02em;color:rgba(25,34,24,.34);pointer-events:none;z-index:2;white-space:nowrap}
+#viewerIntro .hero-bg-title .line-2{display:block;margin-left:1.1em}
+#viewerIntro .intro-overlay{position:fixed;left:7%;top:31%;width:280px;z-index:20;display:block!important;margin:0;padding:0;opacity:1;transform:none;pointer-events:auto}
+#viewerIntro .login-box{margin:0 0 24px;padding:18px 20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#viewerIntro .login-header{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(244,243,239,.65);margin-bottom:14px;font-weight:600}
+#viewerIntro .input-group{margin-bottom:12px}
+#viewerIntro .input-group input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(244,243,239,.32);border-radius:0;padding:8px 2px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:#fff;outline:none;box-shadow:none}
+#viewerIntro .input-group input::placeholder{color:rgba(244,243,239,.55)}
+#viewerIntro .input-group input:focus{border-bottom-color:#fff;outline:none;box-shadow:none}
+#viewerIntro .member-signin{width:100%;margin-top:5px;padding:8px 2px;border:0;border-bottom:1px solid rgba(244,243,239,.32);background:transparent;color:#fff;font:700 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;cursor:pointer}
+#viewerIntro .short-divider{width:16px;height:1.5px;background:rgba(244,243,239,.75);margin-bottom:16px}
+#viewerIntro .intro-desc{font-size:12px;line-height:1.65;color:rgba(244,243,239,.85);margin:0 0 24px;font-family:'Plus Jakarta Sans',sans-serif}
+#viewerIntro .explore-btn-wrap{display:flex;justify-content:flex-end}
+#viewerIntro .explore-btn{background:transparent;border:0;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;letter-spacing:.4px;cursor:pointer;padding:6px 0 8px;position:relative}
+#viewerIntro .explore-btn:after{content:'';position:absolute;bottom:0;right:0;width:125%;height:1.5px;background:rgba(255,255,255,.8);transition:width .35s ease,background .3s}
+#viewerIntro .explore-btn:hover:after{width:150%;background:#fff}
+#viewerIntro #loginMessage{font-size:11px;color:#ffd5c7;margin-top:8px}
+@media(max-width:650px){#viewerIntro .brand-logo{left:16px;top:16px}#viewerIntro .intro-overlay{left:7%;top:27%;width:min(280px,86vw)}#viewerIntro .hero-bg-title{font-size:clamp(48px,12vw,90px);left:52%}}
+
+#viewerIntro.public-intro-screen{position:relative!important;min-height:100vh!important}
+#viewerIntro .intro-overlay{pointer-events:auto}
+#viewerIntro .login-box{min-height:156px}
+#viewerIntro .login-box .portfolio-panel-copy{margin:0;color:rgba(244,243,239,.84);font:11px/1.65 'Plus Jakarta Sans',sans-serif}
+#viewerIntro .login-box .portfolio-panel-title{margin:0 0 8px;color:#fff;font:normal 20px/1.2 Georgia,'Times New Roman',serif}
+#viewerIntro .explore-btn{font-size:12px;letter-spacing:.7px}
+#viewerIntro .hero-bg-title{font-family:'Playfair Display',Georgia,serif}
+
+/* Layout and motion ported from the uploaded j(2).html reference. */
+.public-orbit-stage.reference-scene{
+ position:relative!important;width:100vw!important;max-width:none!important;height:100vh!important;min-height:620px!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;
+ background:radial-gradient(circle at 50% 45%,#6d8368 0%,#445742 55%,#253024 100%)!important;
+ perspective:1750px!important;transform-style:preserve-3d!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ cursor:grab!important;touch-action:pan-y!important;user-select:none!important;
 }
-@media(max-width:430px){.project-grid{grid-template-columns:1fr}.project img{aspect-ratio:16/9}.stage{top:50%}.orbit-card{width:160px;left:-80px;height:102px;top:-51px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.public-orbit-stage.reference-scene:active{cursor:grabbing!important}
+.public-orbit-stage.reference-scene:before{display:none!important}
+.reference-center{
+ position:absolute;left:50%;top:50%;width:185px;height:185px;pointer-events:none;z-index:30;
+ display:flex;align-items:center;justify-content:center;will-change:transform;transform:translate(-50%,-50%);
+}
+.reference-center img{width:100%;height:100%;object-fit:contain;border-radius:36px;filter:drop-shadow(0 24px 45px rgba(0,0,0,.55))}
+.reference-ring{
+ position:relative;width:260px;height:150px;transform-style:preserve-3d;z-index:20;will-change:transform;
+}
+.ref-card-slot{
+ position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;color:#fff;
+ transform-style:preserve-3d;will-change:transform;cursor:pointer;text-align:left;
+}
+.ref-card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
+.ref-card-media{position:relative;width:100%;height:100%;overflow:hidden;background:#1a2219;box-shadow:0 24px 60px rgba(0,0,0,.6);filter:grayscale(100%) brightness(.72);opacity:.78;transition:filter .35s ease,opacity .35s ease,box-shadow .35s ease}
+.ref-card-media img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ref-card-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 78%)}
+.ref-card-caption{position:absolute;left:-6%;top:56%;transform:translateY(-50%) translateX(24px);width:230px;text-align:left;pointer-events:none;opacity:0;transition:opacity .35s ease,transform .4s cubic-bezier(.16,1,.3,1);text-shadow:0 4px 20px rgba(0,0,0,.8);z-index:25}
+.ref-card-caption small{display:block;font:700 10px/1.4 Arial,sans-serif;letter-spacing:2px;margin-bottom:7px;color:#f4edda}
+.ref-card-caption h2{font:normal 1.25rem/1.18 Georgia,'Times New Roman',serif;color:#fff;margin:0 0 6px}
+.ref-card-caption p{font:12px/1.4 Arial,sans-serif;letter-spacing:.08em;color:#f3f0e4;margin:0 0 8px}
+.ref-card-caption b{font:800 10px/1 Arial,sans-serif;letter-spacing:2px;color:#f4d7a4}
+.ref-card-slot.is-front .ref-card-media{filter:grayscale(0%) brightness(1);opacity:1;box-shadow:0 30px 75px rgba(0,0,0,.85)}
+.ref-card-slot.is-front .ref-card-caption{opacity:1;transform:translateY(-50%) translateX(0)}
+.reference-drag-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1.8rem;pointer-events:none;z-index:35;transition:opacity .4s ease;color:#fff}
+.reference-drag-hint.hidden{opacity:0}
+.reference-drag-hint span{width:90px;height:1px;background:rgba(255,255,255,.35)}
+.reference-drag-hint b{font:normal 3rem Georgia,serif;text-shadow:0 8px 25px rgba(0,0,0,.45)}
+.reference-month-hud{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);text-align:center;z-index:40;pointer-events:none;color:#fff;display:flex;flex-direction:column;gap:5px}
+.reference-month-hud small{font:700 10px Arial,sans-serif;letter-spacing:.2em;opacity:.72}
+.reference-month-hud strong{font:normal 2rem Georgia,serif;letter-spacing:.04em}
+.public-scene-heading,.public-experience-bottom{display:none!important}
+@media(max-width:700px){
+ .reference-center{width:135px;height:135px}
+ .reference-ring{transform:scale(.72);transform-origin:center}
+ .ref-card-caption{width:230px}
+ .ref-card-caption h2{font-size:1.35rem}
+ .reference-drag-hint b{font-size:2.2rem}
+ .reference-drag-hint span{width:42px}
+}
+
+
+.ref-card-media{overflow:hidden;background:#263b2e;backface-visibility:hidden;transform:translateZ(0)}
+.ref-card-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;image-rendering:auto;backface-visibility:hidden;transform:translateZ(0);filter:contrast(1.08) saturate(.96)}
+.ref-card-shade{background:linear-gradient(0deg,rgba(0,0,0,.42),rgba(0,0,0,.02) 76%)!important}
+.ref-card-slot.is-front .ref-card-media img{filter:contrast(1.06) saturate(1)!important}
+.reference-center{width:112px!important;height:112px!important;z-index:50!important}
+.reference-center img{display:block;width:100%;height:100%;object-fit:contain;border-radius:0!important;filter:drop-shadow(0 8px 16px rgba(0,0,0,.30))!important;image-rendering:auto;backface-visibility:hidden;transform:translateZ(0)}
+@media(max-width:700px){.reference-center{width:92px!important;height:92px!important}}
+
+/* True center-outward elliptical orbit: cards surround the Shopee centerpiece */
+.public-orbit-stage.reference-scene{perspective:1100px;overflow:hidden}
+.reference-ring{position:absolute!important;left:50%!important;top:50%!important;width:0!important;height:0!important;transform-style:preserve-3d;z-index:20}
+.ref-card-slot{position:absolute!important;left:0!important;top:0!important;inset:auto!important;width:360px!important;height:210px!important;margin:0!important}
+.ref-card-inner{transform-origin:center center}
+.reference-center{width:112px!important;height:112px!important;z-index:60!important;left:50%!important;top:50%!important}
+.reference-center img{border-radius:0!important}
+@media(max-width:700px){
+ .ref-card-slot{width:250px!important;height:146px!important}
+ .reference-center{width:84px!important;height:84px!important}
+}
+
+
+/* Improve front report-card typography without changing artwork or orbit */
+.ref-card-caption{
+  left:2%!important;top:50%!important;width:min(300px,82%)!important;
+  padding:16px 18px!important;box-sizing:border-box!important;
+  isolation:isolate;text-shadow:0 2px 12px rgba(0,0,0,.85)!important;
+}
+.ref-card-caption:before{
+  content:"";position:absolute;z-index:-1;inset:-12px -16px;
+  background:linear-gradient(90deg,rgba(10,27,18,.94) 0%,rgba(13,31,21,.84) 72%,rgba(13,31,21,.22) 100%);
+  border-left:3px solid #ed922b;border-radius:3px;
+  box-shadow:0 10px 28px rgba(0,0,0,.2);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+}
+.ref-card-caption small{
+  color:#f6d9a7!important;font-size:10px!important;letter-spacing:2.2px!important;
+  font-weight:800!important;margin-bottom:9px!important;line-height:1.5!important;
+}
+.ref-card-caption h2{
+  color:#fff!important;font-size:clamp(20px,2.2vw,29px)!important;
+  line-height:1.08!important;font-weight:400!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.95)!important;margin:0 0 8px!important;
+}
+.ref-card-caption p{
+  color:#f4f2e9!important;font-size:clamp(10px,1vw,13px)!important;
+  line-height:1.4!important;letter-spacing:.09em!important;
+  font-weight:700!important;margin:0 0 13px!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.95)!important;
+}
+.ref-card-caption b{
+  display:inline-flex;align-items:center;min-height:27px;padding:0 11px;
+  background:#ed8b25;color:#fff!important;border-radius:3px;
+  font-size:10px!important;letter-spacing:1.8px!important;
+  text-shadow:none!important;box-shadow:0 3px 12px rgba(0,0,0,.24);
+}
+@media(max-width:700px){
+  .ref-card-caption{left:0!important;width:min(280px,88%)!important;padding:12px 14px!important}
+  .ref-card-caption h2{font-size:20px!important}
+  .ref-card-caption p{font-size:10px!important}
+  .ref-card-caption:before{inset:-9px -12px}
+}
+
+
+/* Keep the drag prompt clear of report artwork and typography */
+.reference-drag-hint{
+  inset:auto 0 7.5vh!important;height:auto!important;
+  align-items:center!important;justify-content:center!important;gap:18px!important;
+  z-index:35!important;opacity:.76;
+}
+.reference-drag-hint b{
+  font:600 10px/1 Arial,sans-serif!important;letter-spacing:3px!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.7)!important;
+}
+.reference-drag-hint span{width:34px!important;background:rgba(244,241,226,.55)!important}
+.reference-drag-hint.hidden{display:none!important}
+.ref-card-caption{
+  top:50%!important;left:2%!important;width:min(290px,78%)!important;
+  padding:0!important;transform:translateY(-50%) translateX(0)!important;
+}
+.ref-card-caption h2{
+  font-size:clamp(19px,2vw,27px)!important;line-height:1.08!important;
+  margin:0 0 7px!important;
+}
+.ref-card-caption p{
+  font-size:clamp(9px,.9vw,12px)!important;letter-spacing:.07em!important;
+  margin:0 0 10px!important;
+}
+.ref-card-shade{
+  background:linear-gradient(90deg,rgba(7,23,15,.52) 0%,rgba(7,23,15,.30) 36%,rgba(7,23,15,.08) 68%,transparent 100%)!important;
+}
+@media(max-width:700px){
+ .reference-drag-hint{bottom:9vh!important}
+ .reference-drag-hint b{font-size:9px!important}
+ .ref-card-caption{width:min(255px,78%)!important}
+ .ref-card-caption h2{font-size:19px!important}
+}
+
+/* Supplied Web Management HTML direction: embedded Member Access + PROD entry */
+#viewerIntro .public-intro-main{width:min(610px,90%);margin:0 0 3vh 8vw}
+#viewerIntro .public-intro-main h1{margin:0 0 clamp(18px,2.5vh,28px)}
+#viewerIntro .member-access-panel{display:block!important;position:relative;width:min(360px,100%);max-width:360px;margin:0 0 17px;padding:19px 21px 17px;color:#f2f1e7;background:rgba(12,29,19,.34);border:1px solid rgba(235,241,222,.24);border-top:1px solid rgba(235,241,222,.24);border-radius:2px;box-shadow:0 18px 50px rgba(5,15,9,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#viewerIntro .member-access-heading{font:800 9px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:2.3px;color:#e8ebd9;margin-bottom:5px}
+#viewerIntro .member-access-sub{font:600 7px/1.5 'Plus Jakarta Sans',sans-serif;letter-spacing:1.6px;color:rgba(235,239,222,.48);margin-bottom:13px}
+#viewerIntro .member-access-panel .field{margin:10px 0}
+#viewerIntro .member-access-panel .field label{display:block;color:rgba(240,242,229,.76);font:700 8px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.2px;margin-bottom:5px}
+#viewerIntro .member-access-panel .field input{width:100%;height:35px;padding:8px 10px;color:#f4f1e6;background:rgba(237,242,226,.055);border:1px solid rgba(225,237,216,.3);border-radius:2px;font:400 11px 'Plus Jakarta Sans',sans-serif}
+#viewerIntro .member-access-panel .field input::placeholder{color:rgba(244,243,239,.42)}
+#viewerIntro .member-access-panel .field input:focus{outline:0;border-color:#d5dfb8;box-shadow:0 0 0 2px rgba(213,223,184,.12)}
+#viewerIntro .member-signin,#viewerIntro .member-view-prod{width:100%;min-height:36px;margin-top:8px;border-radius:2px;font:800 8px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px}
+#viewerIntro .member-signin{background:#d9e2c0;border:1px solid #d9e2c0;color:#24382b}
+#viewerIntro .member-view-prod{display:flex;align-items:center;justify-content:space-between;background:transparent;border:1px solid rgba(235,241,222,.34);color:#f2f1e7}
+#viewerIntro .member-view-prod span{font-size:15px;color:#d9e2c0}
+#viewerIntro .member-access-panel .message{margin-top:10px;padding:8px;background:rgba(10,20,14,.5);font-size:10px}
+#viewerIntro .public-intro-description{margin:0 0 12px;width:min(390px,100%)}
+@media(max-width:760px){#viewerIntro .public-intro-main{width:100%;margin:0 0 3vh}#viewerIntro .member-access-panel{max-width:100%;padding:17px 18px}#viewerIntro .public-intro-main h1{font-size:clamp(48px,12vw,76px)}}
+
+/* Replace the former marketplace emblem with a quiet PROD identity mark */
+.prod-center-mark{display:grid!important;place-items:center;width:118px!important;height:118px!important;border-radius:50%;background:radial-gradient(circle at 38% 30%,rgba(218,228,194,.2),rgba(17,39,26,.82) 68%);border:1px solid rgba(224,235,204,.32);box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.18);pointer-events:none}
+.prod-center-mark span{font:700 22px Georgia,'Times New Roman',serif;letter-spacing:1.5px;color:#f1f1e7;text-shadow:0 3px 18px rgba(0,0,0,.28)}
+
+/* Make the new Web Management landing the real HTML default, not JS-dependent */
+#viewerView.public-root:not(.hidden){display:block!important}
+body:has(#viewerView.public-root:not(.hidden))>header.top{display:none!important}
+body:has(#viewerView.public-root:not(.hidden)){overflow:hidden!important;background:#293d31!important}
+
+body.public-prod-mode{background:#263d30!important;overflow:hidden!important}
+#viewerIntro.public-intro-screen{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;display:block!important;overflow:hidden!important;padding:0!important;background:radial-gradient(circle at 52% 45%,#586d54 0%,#3a4937 100%)!important;color:#f4f3ef!important;isolation:isolate}
+#webManagementScene{position:fixed;inset:0;z-index:0}#webManagementScene canvas{display:block;width:100%;height:100%;touch-action:none}
+#viewerIntro .vignette{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle,transparent 52%,rgba(18,24,17,.48) 100%)}
+#viewerIntro .brand-logo{position:fixed;top:36px;left:42px;z-index:20;font-size:13px;font-weight:700;line-height:1.15;letter-spacing:.3px;color:#f4f3ef;pointer-events:none}
+#viewerIntro .hero-bg-title{position:fixed;top:46%;left:48%;transform:translate(-50%,-50%);font-family:'Playfair Display',Georgia,serif;font-size:clamp(74px,10.5vw,148px);font-weight:700;line-height:.92;letter-spacing:-.02em;color:rgba(25,34,24,.34);pointer-events:none;z-index:2;white-space:nowrap}
+#viewerIntro .hero-bg-title .line-2{display:block;margin-left:1.1em}
+#viewerIntro .intro-overlay{position:fixed;left:7%;top:31%;width:280px;z-index:20;display:block!important;margin:0;padding:0;opacity:1;transform:none;pointer-events:auto}
+#viewerIntro .login-box{margin:0 0 24px;padding:18px 20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#viewerIntro .login-header{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(244,243,239,.65);margin-bottom:14px;font-weight:600}
+#viewerIntro .input-group{margin-bottom:12px}
+#viewerIntro .input-group input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(244,243,239,.32);border-radius:0;padding:8px 2px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:#fff;outline:none;box-shadow:none}
+#viewerIntro .input-group input::placeholder{color:rgba(244,243,239,.55)}
+#viewerIntro .input-group input:focus{border-bottom-color:#fff;outline:none;box-shadow:none}
+#viewerIntro .member-signin{width:100%;margin-top:5px;padding:8px 2px;border:0;border-bottom:1px solid rgba(244,243,239,.32);background:transparent;color:#fff;font:700 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;cursor:pointer}
+#viewerIntro .short-divider{width:16px;height:1.5px;background:rgba(244,243,239,.75);margin-bottom:16px}
+#viewerIntro .intro-desc{font-size:12px;line-height:1.65;color:rgba(244,243,239,.85);margin:0 0 24px;font-family:'Plus Jakarta Sans',sans-serif}
+#viewerIntro .explore-btn-wrap{display:flex;justify-content:flex-end}
+#viewerIntro .explore-btn{background:transparent;border:0;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;letter-spacing:.4px;cursor:pointer;padding:6px 0 8px;position:relative}
+#viewerIntro .explore-btn:after{content:'';position:absolute;bottom:0;right:0;width:125%;height:1.5px;background:rgba(255,255,255,.8);transition:width .35s ease,background .3s}
+#viewerIntro .explore-btn:hover:after{width:150%;background:#fff}
+#viewerIntro #loginMessage{font-size:11px;color:#ffd5c7;margin-top:8px}
+@media(max-width:650px){#viewerIntro .brand-logo{left:16px;top:16px}#viewerIntro .intro-overlay{left:7%;top:27%;width:min(280px,86vw)}#viewerIntro .hero-bg-title{font-size:clamp(48px,12vw,90px);left:52%}}
+
+
+/* Three.js/WebGL adaptation of uploaded 5(3).html — PROD report experience */
+.public-orbit-stage.reference-scene{background:radial-gradient(circle at 52% 45%,#586d54 0%,#3a4937 100%)!important;perspective:none!important;overflow:hidden!important;touch-action:none!important}
+.public-orbit-stage.reference-scene:before{display:none!important}
+#prodThreeScene{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:hidden}
+#prodThreeScene canvas{display:block;width:100%!important;height:100%!important;outline:none;touch-action:none}
+.prod-three-ready .reference-ring,.prod-three-ready .reference-center{display:none!important}
+.reference-drag-hint{z-index:35!important}
+.reference-month-hud{z-index:40!important}
+#viewerView.report-open .public-prod-flip-card>.profile-flip-back{z-index:2}
+.public-prod-front{z-index:1}
+@media(max-width:700px){.reference-month-hud strong{font-size:1.65rem}}
+
+.public-orbit-stage.reference-scene{position:absolute!important;inset:0!important;width:100vw!important;height:100vh!important;height:100svh!important;min-height:620px!important;max-width:none!important;margin:0!important}
+#prodThreeScene{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:hidden}
+#prodThreeScene canvas{display:block;width:100%!important;height:100%!important;outline:none;touch-action:none}
+.reference-center img{display:block;width:100%;height:100%;object-fit:contain;border-radius:36px;filter:drop-shadow(0 24px 45px rgba(0,0,0,.55))}
+.reference-center{z-index:3}
+.reference-ring{z-index:20}
+.reference-month-hud{bottom:24px}
+#viewerIntro .vignette{z-index:4}
+#viewerIntro .brand-logo{z-index:20}
+#viewerIntro .hero-bg-title{z-index:2}
+#viewerIntro .intro-overlay{z-index:20}
+#projects{position:relative;z-index:50;padding:86px clamp(18px,5vw,76px) 90px;background:linear-gradient(145deg,#243a2c,#314a37 55%,#263d30);color:#f4f3ef}
+.projects-head{max-width:1240px;margin:0 auto 28px;display:flex;align-items:end;justify-content:space-between;gap:24px}
+.projects-head small{display:block;color:#cfdbb4;font-size:9px;font-weight:800;letter-spacing:2px}
+.projects-head h2{font:normal clamp(38px,6vw,72px)/1 Georgia,'Playfair Display',serif;margin:10px 0 0;letter-spacing:-1.6px}
+.projects-head p{max-width:390px;margin:0;color:rgba(242,243,231,.7);font-size:11px;line-height:1.7}
+.project-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.project-card{display:block;min-width:0;padding:0;text-align:left;color:#f4f3ef;border:1px solid rgba(233,240,221,.19);background:rgba(11,27,17,.28);cursor:pointer;transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.project-card:hover{transform:translateY(-4px);border-color:rgba(233,240,221,.48);background:rgba(11,27,17,.42)}
+.project-card img,.project-art{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#314b38}
+.project-art{display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(140deg,var(--card-a),var(--card-b));font:normal 25px/1.1 Georgia,serif;color:rgba(255,255,255,.88);text-align:center}
+.project-meta{padding:14px 15px 16px}
+.project-meta small{display:block;color:#d4ddb9;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.project-meta strong{display:block;margin:8px 0 6px;font:normal 21px/1.1 Georgia,'Playfair Display',serif}
+.project-meta p{min-height:38px;margin:0;color:rgba(242,243,231,.68);font-size:10px;line-height:1.6}
+.project-meta em{display:inline-block;margin-top:12px;padding-bottom:4px;border-bottom:1px solid rgba(243,244,233,.65);font-size:9px;font-style:normal;font-weight:900;letter-spacing:1px}
+.project-detail{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,17,10,.78);backdrop-filter:blur(10px)}
+.project-detail.open{display:flex}
+.detail-card{position:relative;width:min(720px,100%);max-height:90vh;overflow:auto;padding:20px;background:#263d30;border:1px solid rgba(237,240,228,.3);box-shadow:0 30px 90px rgba(0,0,0,.45)}
+.detail-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid rgba(237,240,228,.4);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.detail-image{display:block;width:100%;max-height:360px;aspect-ratio:16/9;object-fit:cover;background:#314b38;margin-bottom:18px}
+.detail-card small{color:#cfdbb4;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.detail-card h2{margin:9px 0;font:normal 34px/1.1 Georgia,serif}
+.detail-card p{color:rgba(242,243,231,.75);font-size:12px;line-height:1.7}
+.detail-link{display:inline-block;margin-top:12px;padding:10px 0;border-bottom:1px solid rgba(243,244,233,.7);font-size:10px;font-weight:900;letter-spacing:1px}
+.site-footer{padding:24px;text-align:center;color:rgba(242,243,231,.42);background:#1c3023;font-size:9px;letter-spacing:1px}
+@media(max-width:900px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.projects-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:650px){
+ #viewerIntro.public-intro-screen{min-height:760px;height:100svh}
+ #viewerIntro .brand-logo{left:16px;top:16px}
+ #viewerIntro .intro-overlay{left:7%;top:27%;width:min(280px,86vw)}
+ #viewerIntro .hero-bg-title{font-size:clamp(48px,12vw,90px);left:52%}
+ #viewerIntro .intro-desc{font-size:11px}
+ .public-orbit-stage.reference-scene{min-height:760px}
+ .reference-center{width:135px;height:135px}
+ .reference-ring{scale:.72}
+ .projects-head h2{font-size:48px}
+ .project-grid{grid-template-columns:1fr;gap:10px}
+ #projects{padding:62px 16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<section class="hero" id="home">
- <div class="brand">Automation<br>Systems</div>
- <div class="hero-title">Web<span>Management</span></div>
- <div class="login-panel">
-  <div class="eyebrow">WELCOME</div>
-  <div class="eyebrow" style="font-size:8px;letter-spacing:1px;margin-top:-10px;margin-bottom:8px">HAROLD BREINT · AUTOMATION PORTFOLIO</div>
-  <div style="font-size:11px;color:rgba(237,240,228,.8);line-height:1.55">A collection of warehouse tools, dashboards, and workflow systems built to make daily operations faster and clearer.</div>
+<section id="viewerIntro" class="public-intro-screen">
+ <div id="shopeeDragScene" class="public-orbit-stage reference-scene" role="group" aria-label="Drag to rotate project previews" tabindex="0">
+  <div class="reference-center" id="referenceCenter"><img src="https://raw.githubusercontent.com/haroldgalvesadoguio/prod-admin-control-panel/main/public/assets/shopee-centerpiece-clean.webp" alt="Shopee emblem"></div>
+  <div class="reference-ring" id="publicOrbitRing"></div>
+  <div class="reference-drag-hint" id="drag-hint"><span></span><b>DRAG</b><span></span></div>
+  <div class="reference-month-hud"><small>PORTFOLIO PROJECTS / 2026</small><strong id="month-label">PROD MANAGEMENT</strong></div>
  </div>
- <div class="intro">Independent development focused on warehouse operations — productivity, quality control, parcel sorting, and practical automation.</div>
- <button class="cta" id="viewPortfolio">VIEW MY PORTFOLIO ↗</button>
- <div class="stage" id="orbitStage" aria-label="Interactive project preview carousel">
-  <div class="scene" id="orbitScene">
-   <div class="center-logo"><img src="https://raw.githubusercontent.com/haroldgalvesadoguio/prod-admin-control-panel/main/public/assets/shopee-centerpiece-clean.webp" alt="Shopee emblem"></div>
-   <div class="orbit" id="orbit"></div>
+ <div class="vignette" aria-hidden="true"></div>
+ <div class="brand-logo">Web<br>Management</div>
+ <div class="hero-bg-title" id="heroBgTitle">Web<span class="line-2">Management</span></div>
+ <section class="intro-overlay">
+  <div class="login-box">
+   <div class="login-header">AUTOMATION SYSTEMS</div>
+   <h1 class="portfolio-panel-title">Harold Breint</h1>
+   <p class="portfolio-panel-copy">Independent development of practical tools for warehouse productivity, quality control, parcel sorting, and operational monitoring.</p>
   </div>
-  <div class="hint">DRAG · SCROLL · EXPLORE PROJECTS</div>
- </div>
- <div class="bottom-mark">AUTOMATION SYSTEMS / 2026</div>
+  <div class="short-divider"></div>
+  <p class="intro-desc">A closer look at warehouse automation — systems, dashboards, and workflows built around real operations.</p>
+  <div class="explore-btn-wrap"><button type="button" class="explore-btn" id="viewPortfolioBtn">VIEW MY PORTFOLIO</button></div>
+ </section>
 </section>
-<section class="projects" id="projects">
- <div class="section-head"><div><small>SELECTED WORK / 2026</small><h2>My Portfolio</h2></div><p>Purpose-built systems for real warehouse workflows. Explore the projects and see how each tool supports day-to-day operations.</p></div>
+<section id="projects">
+ <div class="projects-head"><div><small>SELECTED WORK / 2026</small><h2>My Portfolio</h2></div><p>Explore the systems and tools built to make everyday warehouse operations faster, clearer, and easier to manage. Drag the 3D scene above to browse the project previews.</p></div>
  <div class="project-grid" id="projectGrid"></div>
- <div class="detail" id="projectDetail"><h3 id="detailTitle"></h3><p id="detailDescription"></p><a id="detailLink" href="#" target="_blank" rel="noopener">OPEN LIVE PROJECT ↗</a></div>
 </section>
-<footer class="footer">© 2026 HaroldBreint/GrachelleClareza. All Rights Reserved.</footer>
+<div class="project-detail" id="projectDetail" role="dialog" aria-modal="true" aria-hidden="true">
+ <div class="detail-card">
+  <button class="detail-close" type="button" id="detailClose" aria-label="Close">×</button>
+  <img id="detailImage" class="detail-image" alt="">
+  <small id="detailCategory"></small><h2 id="detailTitle"></h2><p id="detailDescription"></p>
+  <a id="detailLink" class="detail-link" href="#" target="_blank" rel="noopener" hidden>OPEN LIVE PROJECT ↗</a>
+ </div>
+</div>
+<footer class="site-footer">© 2026 HaroldBreint/GrachelleClareza. All Rights Reserved.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FontLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/TextGeometry.js"></script>
 <script>
-const projects=[
- {name:"PROD Management",category:"PRODUCTIVITY / REPORTING",desc:"Agent productivity tracking and production-per-hour reporting.",image:"https://placehold.co/900x560/263d2d/edf0e4?text=PROD+MANAGEMENT",url:"https://prod-admin-control-panel.galvesadoguio.workers.dev/"},
- {name:"RR Scanning × Monitoring",category:"PARCEL OPERATIONS",desc:"Return parcel scanning, sorting, and operational monitoring in one workflow.",image:"https://placehold.co/900x560/314b38/edf0e4?text=RR+SCANNING",url:"https://rr-sorting-scanning.pages.dev/"},
- {name:"SBS QC Remarks",category:"QUALITY CONTROL",desc:"A dedicated QC remarks workflow designed to make checking faster.",image:"https://placehold.co/900x560/1c4567/edf0e4?text=SBS+QC+REMARKS",url:"https://sbs-qc-remarks.galvesadoguio.workers.dev/"},
- {name:"Equipment Management",category:"EQUIPMENT / TRACKING",desc:"Equipment scan in/out records and equipment activity monitoring.",image:"https://placehold.co/900x560/574964/edf0e4?text=EQUIPMENT+LOG",url:""},
- {name:"File Merger",category:"FILE UTILITIES",desc:"A straightforward tool for combining files and preparing focused exports.",image:"https://placehold.co/900x560/526b59/edf0e4?text=FILE+MERGER",url:"https://file-merger-haroldgalvesadoguio.workers.dev/"},
- {name:"RTN Crate Scanner",category:"RETURN SORTING",desc:"A scanning workflow for return parcels and crate organization.",image:"https://placehold.co/900x560/9b6a4d/edf0e4?text=RTN+CRATE+SCANNER",url:""},
- {name:"Live Task Monitoring",category:"TASK MANAGEMENT",desc:"A live view of operational tasks and activity progress.",image:"https://placehold.co/900x560/485c70/edf0e4?text=LIVE+TASK+MONITORING",url:""},
- {name:"Image Compressor Studio",category:"FILE UTILITIES",desc:"Compress and prepare image files through a browser-based tool.",image:"https://placehold.co/900x560/566d71/edf0e4?text=IMAGE+COMPRESSOR",url:"https://image-compressor-byharold.galvesadoguio.workers.dev/"},
- {name:"PAYROLL",category:"WORKFORCE / PAYROLL",desc:"A payroll management application built for structured workforce records.",image:"https://placehold.co/900x560/435b44/edf0e4?text=PAYROLL",url:"https://haroldbreint-payroll.pages.dev/"},
- {name:"SKU Finder",category:"WMS / ITEM LOOKUP",desc:"Find SKU details and item descriptions from warehouse management data.",image:"https://placehold.co/900x560/596d7e/edf0e4?text=SKU+FINDER",url:""},
- {name:"RTS Sorting",category:"PARCEL SORTING",desc:"A focused RTS sorting workflow for high-volume parcel handling.",image:"https://placehold.co/900x560/82684e/edf0e4?text=RTS+SORTING",url:""},
- {name:"Centralized Disposition Sorting",category:"DISPOSITION / APPCOM / LOSS",desc:"Centralized sorting support for disposition categories and parcel handling.",image:"https://placehold.co/900x560/705d54/edf0e4?text=DISPOSITION+SORTING",url:""},
- {name:"RTN – OSN Finder",category:"WMS / ORDER LOOKUP",desc:"A utility for finding OSNs from unreadable, erased, or unscannable parcel labels.",image:"https://placehold.co/900x560/536d6a/edf0e4?text=RTN+OSN+FINDER",url:""},
- {name:"CR Tasking & Activity Monitoring",category:"TASK MANAGEMENT",desc:"Task assignment and activity monitoring for customer return operations.",image:"https://placehold.co/900x560/4c6255/edf0e4?text=CR+TASK+MONITORING",url:""},
- {name:"Done QC × Dispute × N/A Sorting",category:"QUALITY / DISPUTE OPERATIONS",desc:"A time-bound sorting support tool created for a focused warehouse operation.",image:"https://placehold.co/900x560/655c4a/edf0e4?text=QC+DISPUTE+SORTING",url:""}
-];
-const orbit=document.getElementById('orbit'),grid=document.getElementById('projectGrid'),detail=document.getElementById('projectDetail');
-function showProject(p){document.getElementById('detailTitle').textContent=p.name;document.getElementById('detailDescription').textContent=p.desc;const a=document.getElementById('detailLink');if(p.url){a.href=p.url;a.style.display='inline-block'}else{a.removeAttribute('href');a.style.display='none'}detail.classList.add('open');detail.scrollIntoView({behavior:'smooth',block:'nearest'})}
-projects.forEach((p,i)=>{
- const card=document.createElement('button');card.className='orbit-card';card.type='button';card.setAttribute('aria-label','Preview '+p.name);
- card.innerHTML='<img src="'+p.image+'" alt="" draggable="false"><span class="card-label"><small>'+String(i+1).padStart(2,'0')+' / '+p.category+'</small><strong>'+p.name+'</strong></span>';
- card.addEventListener('click',()=>showProject(p));orbit.appendChild(card);
- const article=document.createElement('article');article.className='project';article.innerHTML='<img src="'+p.image+'" alt="'+p.name+'" loading="lazy"><div class="project-info"><small>'+p.category+'</small><h3>'+p.name+'</h3><p>'+p.desc+'</p><a href="'+(p.url||'#')+'" '+(p.url?'target="_blank" rel="noopener"':'')+'>'+ (p.url?'OPEN LIVE PROJECT ↗':'VIEW DETAILS ↗')+'</a></div>';
- article.addEventListener('click',e=>{if(e.target.tagName==='A'&&p.url)return;showProject(p)});grid.appendChild(article);
-});
-const orbitCards=[...orbit.children],n=orbitCards.length,step=360/n,radius=window.innerWidth<760?245:440;
-let angle=0,target=0,drag=false,lastX=0;
-function norm(a){return ((a+180)%360+360)%360-180}
-function animate(){angle+=(target-angle)*.085;orbitCards.forEach((el,i)=>{const a=norm(i*step+angle),rad=a*Math.PI/180,x=Math.sin(rad)*radius,z=Math.cos(rad)*radius;const scale=0.78+((z+radius)/(2*radius))*.22;el.style.transform='translate3d('+x+'px,0,'+z+'px) rotateY('+(-a*.14)+'deg) scale('+scale+')';el.style.zIndex=String(Math.round(z+radius)+10);el.style.opacity=String(.5+((z+radius)/(2*radius))*.5)});requestAnimationFrame(animate)}animate();
-const stage=document.getElementById('orbitStage');
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('.orbit-card'))return;drag=true;lastX=e.clientX;stage.setPointerCapture(e.pointerId)});
-stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;target+=dx*.22});
-stage.addEventListener('pointerup',()=>{if(!drag)return;drag=false;target=Math.round(target/step)*step});
-stage.addEventListener('pointercancel',()=>drag=false);
-stage.addEventListener('wheel',e=>{target-=e.deltaY*.11},{passive:true});
-document.getElementById('viewPortfolio').onclick=()=>document.getElementById('projects').scrollIntoView({behavior:'smooth'});
-window.addEventListener('resize',()=>{const r=window.innerWidth<760?245:440;/* radius follows next render cycle */});
+const $=id=>document.getElementById(id);
+const portfolioProjects=[{"id":"prod-management","name":"PROD Management","short":"PROD MANAGEMENT","category":"PRODUCTIVITY / REPORTING","tag":"PRODUCTIVITY","desc":"Agent productivity tracking, production-per-hour reports, and operational performance monitoring.","image":"https://raw.githubusercontent.com/haroldgalvesadoguio/prod-admin-control-panel/main/public/assets/prod-cards/receiving.webp","url":"https://prod-admin-control-panel.galvesadoguio.workers.dev/","lines":["PROD","MANAGEMENT"],"c1":"#526a55","c2":"#253b2d"},{"id":"rr-scanning","name":"RR Scanning × Monitoring","short":"RR SCANNING","category":"PARCEL OPERATIONS","tag":"WAREHOUSE APP","desc":"Return parcel scanning, sorting, and monitoring workflows in one operational workspace.","image":"https://raw.githubusercontent.com/haroldgalvesadoguio/prod-admin-control-panel/main/public/assets/prod-cards/rr-sorting-scanning-card.png","url":"https://rr-sorting-scanning.pages.dev/","lines":["RR SCANNING","MONITORING"],"c1":"#b85b24","c2":"#5b3021"},{"id":"sbs-qc","name":"SBS QC Remarks","short":"SBS QC REMARKS","category":"QUALITY CONTROL","tag":"QUALITY CONTROL","desc":"A dedicated QC remarks workflow built to make parcel quality checking faster and more consistent.","image":"https://raw.githubusercontent.com/haroldgalvesadoguio/prod-admin-control-panel/main/public/assets/prod-cards/sbs-qc-remarks-card.png","url":"https://sbs-qc-remarks.galvesadoguio.workers.dev/","lines":["SBS QC","REMARKS"],"c1":"#526b43","c2":"#293a27"},{"id":"file-merger","name":"File Merger","short":"FILE MERGER","category":"FILE UTILITIES","tag":"PRODUCTIVITY TOOL","desc":"A browser-based utility for combining files and preparing focused exports with a simple workflow.","image":"https://raw.githubusercontent.com/haroldgalvesadoguio/prod-admin-control-panel/main/public/assets/prod-cards/file-merger-card.png","url":"https://file-merger-harold.galvesadoguio.workers.dev/","lines":["FILE","MERGER"],"c1":"#685b78","c2":"#342c42"},{"id":"equipment-management","name":"Equipment Management","short":"EQUIPMENT","category":"EQUIPMENT / TRACKING","tag":"WAREHOUSE TOOL","desc":"Equipment scan in/out records, staff accountability, and equipment activity monitoring.","image":"","url":"","lines":["EQUIPMENT","MANAGEMENT"],"c1":"#536b66","c2":"#263c37"},{"id":"rts-sorting","name":"RTS Sorting","short":"RTS SORTING","category":"PARCEL SORTING","tag":"SORTING WORKFLOW","desc":"A focused return-to-seller sorting workflow built to handle large parcel datasets and crate sorting.","image":"","url":"","lines":["RTS","SORTING"],"c1":"#82684e","c2":"#433729"},{"id":"centralized-disposition","name":"Centralized Disposition APPCOM × LOSS Sorting","short":"DISPOSITION","category":"DISPOSITION / APPCOM / LOSS","tag":"SORTING OPERATIONS","desc":"Centralized disposition sorting for APPCOM, LOSS, and related parcel categories with batch-level tracking.","image":"https://raw.githubusercontent.com/haroldgalvesadoguio/prod-admin-control-panel/main/public/assets/prod-cards/dispute.webp","url":"","lines":["APPCOM × LOSS","DISPOSITION"],"c1":"#633c32","c2":"#38201a"},{"id":"cr-tasking","name":"CR Tasking & Activity Monitoring","short":"CR TASKING","category":"TASK MANAGEMENT","tag":"ACTIVITY MONITORING","desc":"Task assignment and activity monitoring to help coordinate daily customer-return operations.","image":"","url":"","lines":["CR TASKING","ACTIVITY"],"c1":"#315f70","c2":"#203744"},{"id":"done-qc-dispute","name":"Done QC × Dispute Sorting × Sorting N.A","short":"DONE QC / DISPUTE","category":"QUALITY / DISPUTE OPERATIONS","tag":"SORTING PROJECT","desc":"A time-bound sorting support tool used to organize completed QC, dispute, and N/A parcel workflows.","image":"https://raw.githubusercontent.com/haroldgalvesadoguio/prod-admin-control-panel/main/public/assets/prod-cards/dispute.webp","url":"","lines":["DONE QC","DISPUTE / N.A"],"c1":"#705d54","c2":"#3e342f"},{"id":"rtn-osn-finder","name":"RTN – OSN Finder","short":"RTN OSN FINDER","category":"WMS / ORDER LOOKUP","tag":"WMS UTILITY","desc":"A lookup workflow for finding OSNs from erased, unreadable, or unscannable return-parcel labels.","image":"","url":"","lines":["RTN – OSN","FINDER"],"c1":"#536d6a","c2":"#293f3d"},{"id":"sku-finder","name":"SKU Finder","short":"SKU FINDER","category":"WMS / ITEM LOOKUP","tag":"WMS UTILITY","desc":"Find SKU information and item descriptions from warehouse management data.","image":"","url":"","lines":["SKU","FINDER"],"c1":"#596d7e","c2":"#2b3c4d"}];
+function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openProject(id){
+ const p=portfolioProjects.find(x=>x.id===id);if(!p)return;
+ $('detailCategory').textContent=p.category;
+ $('detailTitle').textContent=p.name;
+ $('detailDescription').textContent=p.desc;
+ const img=$('detailImage');
+ if(p.image){img.src=p.image;img.alt=p.name;img.style.display='block';}
+ else{img.removeAttribute('src');img.style.display='none';}
+ const link=$('detailLink');
+ if(p.url){link.href=p.url;link.hidden=false;}else{link.removeAttribute('href');link.hidden=true;}
+ $('projectDetail').classList.add('open');$('projectDetail').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeProject(){$('projectDetail').classList.remove('open');$('projectDetail').setAttribute('aria-hidden','true');document.body.style.overflow='';}
+$('detailClose').onclick=closeProject;
+$('projectDetail').addEventListener('click',e=>{if(e.target===$('projectDetail'))closeProject();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProject();});
+function renderProjectGrid(){
+ $('projectGrid').innerHTML=portfolioProjects.map((p,i)=>{
+  const cover=p.image
+   ? '<img src="'+safeText(p.image)+'" alt="'+safeText(p.name)+' preview" loading="lazy">'
+   : '<div class="project-art" style="--card-a:'+p.c1+';--card-b:'+p.c2+'">'+safeText(p.lines.join(' '))+'</div>';
+  return '<button type="button" class="project-card" data-project="'+safeText(p.id)+'">'+cover+'<div class="project-meta"><small>'+safeText(p.category)+'</small><strong>'+safeText(p.name)+'</strong><p>'+safeText(p.desc)+'</p><em>VIEW PROJECT ↗</em></div></button>';
+ }).join('');
+}
+renderProjectGrid();
+$('projectGrid').addEventListener('click',e=>{const card=e.target.closest('[data-project]');if(card)openProject(card.dataset.project);});
+$('viewPortfolioBtn').onclick=()=>$('projects').scrollIntoView({behavior:'smooth',block:'start'});
+function initFallbackOrbit(){
+ const stage=$('shopeeDragScene'),ring=$('publicOrbitRing');
+ if(!stage||stage.dataset.fallbackReady)return;stage.dataset.fallbackReady='1';
+ $('referenceCenter').style.display='flex';
+ ring.innerHTML=portfolioProjects.map(p=>'<button class="ref-card-slot fallback-card" type="button" data-project="'+safeText(p.id)+'"><div class="ref-card-inner"><div class="ref-card-media">'+(p.image?'<img src="'+safeText(p.image)+'" alt="">':'<div class="fallback-art" style="background:linear-gradient(140deg,'+p.c1+','+p.c2+')">'+safeText(p.lines.join(' '))+'</div>')+'<span class="ref-card-shade"></span></div><div class="ref-card-caption"><small>'+safeText(p.tag)+'</small><h2>'+safeText(p.name)+'</h2><p>'+safeText(p.category)+'</p><b>OPEN PROJECT</b></div></div></button>').join('');
+ const cards=[...ring.children],step=360/cards.length,radius=window.innerWidth<700?245:430;let rotation=0,dragging=false,lastX=0;
+ const frame=()=>{cards.forEach((el,i)=>{const a=(i*step+rotation)*Math.PI/180,x=Math.sin(a)*radius,z=Math.cos(a)*radius;el.style.transform='translate3d('+x+'px,0,'+z+'px) rotateY('+(-a*180/Math.PI*.12)+'deg) scale('+(0.83+((z+radius)/(2*radius))*.17)+')';el.style.zIndex=String(Math.round(z+radius)+10)});requestAnimationFrame(frame)};frame();
+ stage.addEventListener('pointerdown',e=>{if(e.target.closest('.fallback-card'))return;dragging=true;lastX=e.clientX;stage.setPointerCapture(e.pointerId);});
+ stage.addEventListener('pointermove',e=>{if(dragging){rotation+=(e.clientX-lastX)*.22;lastX=e.clientX;}});
+ stage.addEventListener('pointerup',()=>dragging=false);stage.addEventListener('pointercancel',()=>dragging=false);
+ stage.addEventListener('wheel',e=>{rotation-=e.deltaY*.12},{passive:true});
+ ring.addEventListener('click',e=>{const b=e.target.closest('[data-project]');if(b)openProject(b.dataset.project);});
+}
 </script>
-</body></html>
+<script>
+function initShopeeDragScene(){
+  const stage=$('shopeeDragScene'),hint=$('drag-hint'),monthLabel=$('month-label');
+  if(!stage||stage.dataset.threeReady||!window.THREE)return;
+  stage.dataset.threeReady='1';
+  stage.classList.add('prod-three-ready');
+  let mount=$('prodThreeScene');
+  if(!mount){mount=document.createElement('div');mount.id='prodThreeScene';mount.setAttribute('aria-hidden','true');stage.prepend(mount);}
+  const THREE=window.THREE;
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x41523f,.03);
+  const camera=new THREE.PerspectiveCamera(42,Math.max(1,stage.clientWidth)/Math.max(1,stage.clientHeight),.1,100);
+  camera.position.set(0,.2,13.5);
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  mount.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xf4f3ef,.68));
+  const keyLight=new THREE.DirectionalLight(0xfff5e4,1.15);keyLight.position.set(6,10,8);scene.add(keyLight);
+  const rimLight=new THREE.DirectionalLight(0x9bb897,.7);rimLight.position.set(-6,-4,-6);scene.add(rimLight);
+
+  // Exact Shopee 3D icon model transferred from the user's 6.html source.
+    function createRoundedRectShape(width, height, radius) {
+      const shape = new THREE.Shape();
+      const x = -width / 2;
+      const y = -height / 2;
+      const r = Math.min(radius, width / 2, height / 2);
+
+      shape.moveTo(x + r, y);
+      shape.lineTo(x + width - r, y);
+      shape.quadraticCurveTo(x + width, y, x + width, y + r);
+      shape.lineTo(x + width, y + height - r);
+      shape.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+      shape.lineTo(x + r, y + height);
+      shape.quadraticCurveTo(x, y + height, x, y + height - r);
+      shape.lineTo(x, y + r);
+      shape.quadraticCurveTo(x, y, x + r, y);
+      return shape;
+    }
+
+    function createRoundedRectPath(width, height, radius) {
+      const path = new THREE.Path();
+      const x = -width / 2;
+      const y = -height / 2;
+      const r = Math.min(radius, width / 2, height / 2);
+
+      path.moveTo(x + r, y);
+      path.lineTo(x + width - r, y);
+      path.quadraticCurveTo(x + width, y, x + width, y + r);
+      path.lineTo(x + width, y + height - r);
+      path.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+      path.lineTo(x + r, y + height);
+      path.quadraticCurveTo(x, y + height, x, y + height - r);
+      path.lineTo(x, y + r);
+      path.quadraticCurveTo(x, y, x + r, y);
+      return path;
+    }
+
+    // Crisp, non-self-intersecting S-curve ribbon shape with rounded end caps
+    function createShopeeSShape(halfThickness = 0.055) {
+      const curveTop = new THREE.CubicBezierCurve(
+        new THREE.Vector2(0.25, 0.34),
+        new THREE.Vector2(0.06, 0.50),
+        new THREE.Vector2(-0.30, 0.42),
+        new THREE.Vector2(-0.27, 0.18)
+      );
+      const curveMid = new THREE.CubicBezierCurve(
+        new THREE.Vector2(-0.27, 0.18),
+        new THREE.Vector2(-0.24, -0.02),
+        new THREE.Vector2(0.28, -0.02),
+        new THREE.Vector2(0.29, -0.22)
+      );
+      const curveBot = new THREE.CubicBezierCurve(
+        new THREE.Vector2(0.29, -0.22),
+        new THREE.Vector2(0.30, -0.46),
+        new THREE.Vector2(-0.08, -0.52),
+        new THREE.Vector2(-0.28, -0.35)
+      );
+
+      const spine = [
+        ...curveTop.getPoints(24),
+        ...curveMid.getPoints(24).slice(1),
+        ...curveBot.getPoints(24).slice(1)
+      ];
+
+      const leftPts = [];
+      const rightPts = [];
+
+      for (let i = 0; i < spine.length; i++) {
+        const prev = spine[Math.max(0, i - 1)];
+        const next = spine[Math.min(spine.length - 1, i + 1)];
+        const tangent = new THREE.Vector2().subVectors(next, prev).normalize();
+        const normal = new THREE.Vector2(-tangent.y, tangent.x);
+
+        leftPts.push(new THREE.Vector2().copy(spine[i]).addScaledVector(normal, halfThickness));
+        rightPts.push(new THREE.Vector2().copy(spine[i]).addScaledVector(normal, -halfThickness));
+      }
+
+      const shape = new THREE.Shape();
+      shape.moveTo(leftPts[0].x, leftPts[0].y);
+      for (let i = 1; i < leftPts.length; i++) {
+        shape.lineTo(leftPts[i].x, leftPts[i].y);
+      }
+
+      // Rounded end cap at bottom end of 'S'
+      const endCenter = spine[spine.length - 1];
+      const endLeft = leftPts[leftPts.length - 1];
+      const endRight = rightPts[rightPts.length - 1];
+      const endStartAngle = Math.atan2(endLeft.y - endCenter.y, endLeft.x - endCenter.x);
+      const endEndAngle = Math.atan2(endRight.y - endCenter.y, endRight.x - endCenter.x);
+      const endSteps = 8;
+      let dEnd = endEndAngle - endStartAngle;
+      if (dEnd > 0) dEnd -= Math.PI * 2;
+      for (let s = 1; s <= endSteps; s++) {
+        const a = endStartAngle + (dEnd * s) / endSteps;
+        shape.lineTo(endCenter.x + Math.cos(a) * halfThickness, endCenter.y + Math.sin(a) * halfThickness);
+      }
+
+      for (let i = rightPts.length - 2; i >= 0; i--) {
+        shape.lineTo(rightPts[i].x, rightPts[i].y);
+      }
+
+      // Rounded end cap at top end of 'S'
+      const startCenter = spine[0];
+      const startRight = rightPts[0];
+      const startLeft = leftPts[0];
+      const stStartAngle = Math.atan2(startRight.y - startCenter.y, startRight.x - startCenter.x);
+      const stEndAngle = Math.atan2(startLeft.y - startCenter.y, startLeft.x - startCenter.x);
+      let dSt = stEndAngle - stStartAngle;
+      if (dSt > 0) dSt -= Math.PI * 2;
+      for (let s = 1; s <= endSteps; s++) {
+        const a = stStartAngle + (dSt * s) / endSteps;
+        shape.lineTo(startCenter.x + Math.cos(a) * halfThickness, startCenter.y + Math.sin(a) * halfThickness);
+      }
+
+      shape.closePath();
+      return shape;
+    }
+
+    // Fallback 3D canvas-extruded 'Shopee' lettering if external JSON font fails
+    function createFallbackShopeeTextMesh() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 160;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, 512, 160);
+      ctx.fillStyle = '#f7f7f5';
+      ctx.font = '700 104px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Shopee', 256, 84);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+
+      const fallbackGroup = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({
+        map: tex,
+        transparent: true,
+        roughness: 0.32,
+        metalness: 0.02,
+        alphaTest: 0.15
+      });
+      for (let layer = 0; layer < 5; layer++) {
+        const plane = new THREE.Mesh(new THREE.PlaneGeometry(2.15, 0.67), mat);
+        plane.position.z = layer * 0.015;
+        fallbackGroup.add(plane);
+      }
+      fallbackGroup.position.set(0, -0.96, 0.64);
+      return fallbackGroup;
+    }
+
+    function createShopee3DIcon() {
+      const iconGroup = new THREE.Group();
+      iconGroup.name = 'Shopee3DIcon';
+
+      // Materials
+      const orangeBodyMat = new THREE.MeshPhysicalMaterial({
+        color: 0xee4d2d,
+        roughness: 0.22,
+        metalness: 0.04,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.14
+      });
+
+      const darkTrimMat = new THREE.MeshPhysicalMaterial({
+        color: 0x1b1b1c,
+        roughness: 0.28,
+        metalness: 0.25,
+        clearcoat: 0.65,
+        clearcoatRoughness: 0.2
+      });
+
+      const whiteBagMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf7f7f5,
+        roughness: 0.34,
+        metalness: 0.02,
+        clearcoat: 0.2
+      });
+
+      const orangeEmblemMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe64522,
+        roughness: 0.26,
+        metalness: 0.04,
+        clearcoat: 0.55
+      });
+
+      // 1. Outer Glossy Orange Rounded-Square 3D Body
+      const bodyDepth = 0.78;
+      const bodyShape = createRoundedRectShape(3.6, 3.6, 0.72);
+      const bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
+        depth: bodyDepth,
+        bevelEnabled: true,
+        bevelThickness: 0.24,
+        bevelSize: 0.22,
+        bevelSegments: 14,
+        curveSegments: 36
+      });
+      bodyGeo.translate(0, 0, -bodyDepth / 2);
+      const bodyMesh = new THREE.Mesh(bodyGeo, orangeBodyMat);
+      bodyMesh.name = 'OrangeRoundedBody';
+      iconGroup.add(bodyMesh);
+
+      // 2. Dark Charcoal Trim Border Frame (Front & Back for 360° polish)
+      const trimShape = createRoundedRectShape(3.22, 3.22, 0.56);
+      const trimHole = createRoundedRectPath(2.98, 2.98, 0.45);
+      trimShape.holes.push(trimHole);
+
+      const trimGeo = new THREE.ExtrudeGeometry(trimShape, {
+        depth: 0.08,
+        bevelEnabled: true,
+        bevelThickness: 0.045,
+        bevelSize: 0.035,
+        bevelSegments: 6,
+        curveSegments: 32
+      });
+
+      const frontTrim = new THREE.Mesh(trimGeo, darkTrimMat);
+      frontTrim.position.z = 0.60;
+      frontTrim.name = 'FrontDarkTrim';
+      iconGroup.add(frontTrim);
+
+      const backTrim = new THREE.Mesh(trimGeo, darkTrimMat);
+      backTrim.rotation.y = Math.PI;
+      backTrim.position.z = -0.60;
+      backTrim.name = 'BackDarkTrim';
+      iconGroup.add(backTrim);
+
+      // 3. 3D White Tapered Shopping Bag Body
+      const topW = 1.72;
+      const botW = 1.54;
+      const bagH = 1.46;
+      const botR = 0.16;
+      const topR = 0.05;
+
+      const bagShape = new THREE.Shape();
+      bagShape.moveTo(-topW / 2 + topR, bagH / 2);
+      bagShape.lineTo(topW / 2 - topR, bagH / 2);
+      bagShape.quadraticCurveTo(topW / 2, bagH / 2, topW / 2 - 0.01, bagH / 2 - topR);
+      bagShape.lineTo(botW / 2 + 0.01, -bagH / 2 + botR);
+      bagShape.quadraticCurveTo(botW / 2, -bagH / 2, botW / 2 - botR, -bagH / 2);
+      bagShape.lineTo(-botW / 2 + botR, -bagH / 2);
+      bagShape.quadraticCurveTo(-botW / 2, -bagH / 2, -botW / 2 - 0.01, -bagH / 2 + botR);
+      bagShape.lineTo(-topW / 2 + 0.01, bagH / 2 - topR);
+      bagShape.quadraticCurveTo(-topW / 2, bagH / 2, -topW / 2 + topR, bagH / 2);
+
+      const bagGeo = new THREE.ExtrudeGeometry(bagShape, {
+        depth: 0.14,
+        bevelEnabled: true,
+        bevelThickness: 0.045,
+        bevelSize: 0.045,
+        bevelSegments: 8,
+        curveSegments: 24
+      });
+      const bagMesh = new THREE.Mesh(bagGeo, whiteBagMat);
+      bagMesh.position.set(0, 0.32, 0.63);
+      bagMesh.name = 'WhiteShoppingBag';
+      iconGroup.add(bagMesh);
+
+      // 4. 3D White Arched Shopping Bag Handle
+      const handleGeo = new THREE.TorusGeometry(0.42, 0.072, 20, 48, Math.PI);
+      const handleMesh = new THREE.Mesh(handleGeo, whiteBagMat);
+      handleMesh.position.set(0, 1.02, 0.69);
+      handleMesh.name = 'ShoppingBagHandle';
+      iconGroup.add(handleMesh);
+
+      // 5. Crisp Orange 'S' Emblem on the Front of the Bag
+      const sShape = createShopeeSShape(0.056);
+      const sGeo = new THREE.ExtrudeGeometry(sShape, {
+        depth: 0.045,
+        bevelEnabled: true,
+        bevelThickness: 0.014,
+        bevelSize: 0.01,
+        bevelSegments: 4,
+        curveSegments: 24
+      });
+      const sMesh = new THREE.Mesh(sGeo, orangeEmblemMat);
+      sMesh.position.set(0, 0.28, 0.785);
+      sMesh.name = 'ShopeeSEmblem';
+      iconGroup.add(sMesh);
+
+      // 6. 3D White Beveled 'Shopee' Lettering
+      const fontLoader = new THREE.FontLoader();
+      fontLoader.load(
+        'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/fonts/helvetiker_bold.typeface.json',
+        (font) => {
+          const textGeo = new THREE.TextGeometry('Shopee', {
+            font: font,
+            size: 0.44,
+            height: 0.09,
+            curveSegments: 12,
+            bevelEnabled: true,
+            bevelThickness: 0.02,
+            bevelSize: 0.015,
+            bevelSegments: 4
+          });
+          textGeo.computeBoundingBox();
+          const textWidth = textGeo.boundingBox.max.x - textGeo.boundingBox.min.x;
+          const textHeight = textGeo.boundingBox.max.y - textGeo.boundingBox.min.y;
+          textGeo.translate(-textWidth / 2, -textHeight / 2, 0);
+
+          const textMesh = new THREE.Mesh(textGeo, whiteBagMat);
+          textMesh.position.set(0, -0.96, 0.64);
+          textMesh.name = 'Shopee3DText';
+          iconGroup.add(textMesh);
+        },
+        undefined,
+        () => {
+          // Clean fallback if font CDN is unreachable
+          const fallbackText = createFallbackShopeeTextMesh();
+          fallbackText.name = 'ShopeeFallbackText';
+          iconGroup.add(fallbackText);
+        }
+      );
+
+      // Scale nicely to fit centerpiece proportions
+      iconGroup.scale.setScalar(0.95);
+      return iconGroup;
+    }
+
+  const centerGroup=new THREE.Group();
+  centerGroup.name='CenterpieceGroup';
+  const shopeeIcon=createShopee3DIcon();
+  centerGroup.add(shopeeIcon);
+  centerGroup.rotation.y=-0.28;
+  scene.add(centerGroup);
+
+  const sharedVertexShader=`
+    uniform float uVelocity;uniform float uCurveAmount;varying vec2 vUv;
+    void main(){vUv=uv;vec3 pos=position;
+      float curve=cos((uv.x-.5)*3.14159)*uCurveAmount;pos.z+=curve;
+      float arch=sin(uv.y*3.14159);float wave=arch*uVelocity*2.1;
+      float shear=(uv.x-.5)*(uv.y-.5)*uVelocity*1.3;
+      pos.z+=wave;pos.y+=shear;pos.x+=arch*uVelocity*.32;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(pos,1.0);
+    }`;
+  const cardFragmentShader=`
+    uniform sampler2D uTexture;uniform float uFocus;uniform float uOpacity;varying vec2 vUv;
+    void main(){vec2 uv=gl_FrontFacing?vUv:vec2(1.0-vUv.x,vUv.y);vec4 texColor=texture2D(uTexture,uv);
+      float gray=dot(texColor.rgb,vec3(.299,.587,.114));vec3 mutedGray=vec3(gray*.88);
+      if(!gl_FrontFacing)mutedGray*=.65;vec3 finalColor=mix(mutedGray,texColor.rgb,uFocus);
+      float alpha=mix(.42,1.0,uFocus)*uOpacity;gl_FragColor=vec4(finalColor,alpha);
+    }`;
+  const floatingOverlayShader=`
+    uniform sampler2D uTexture;uniform float uFocus;uniform float uOpacity;varying vec2 vUv;
+    void main(){vec4 texColor=texture2D(uTexture,vUv);float focusAlpha=smoothstep(.35,.92,uFocus);
+      gl_FragColor=vec4(texColor.rgb,texColor.a*focusAlpha*uOpacity);
+    }`;
+
+  function makeCardTexture(item){
+    if(item.image){
+      const texture=new THREE.TextureLoader().load(item.image);
+      texture.anisotropy=8;texture.encoding=THREE.sRGBEncoding;
+      return texture;
+    }
+    const canvas=document.createElement('canvas');canvas.width=720;canvas.height=440;
+    const ctx=canvas.getContext('2d');
+    const grad=ctx.createLinearGradient(0,0,720,440);
+    grad.addColorStop(0,item.c1);grad.addColorStop(.55,item.c2);grad.addColorStop(1,'#1d221e');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,720,440);
+    ctx.fillStyle='rgba(255,255,255,.08)';ctx.font='800 135px Georgia,serif';ctx.fillText(item.tag,36,130);
+    const spot=ctx.createRadialGradient(470,200,30,450,220,340);
+    spot.addColorStop(0,'rgba(255,248,235,.25)');spot.addColorStop(1,'rgba(0,0,0,.45)');
+    ctx.fillStyle=spot;ctx.fillRect(0,0,720,440);
+    ctx.fillStyle='rgba(20,24,21,.45)';ctx.beginPath();ctx.arc(490,175,54,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(490,365,115,135,0,Math.PI,0);ctx.fill();
+    const shade=ctx.createLinearGradient(0,0,420,0);shade.addColorStop(0,'rgba(15,20,16,.48)');shade.addColorStop(1,'rgba(15,20,16,0)');
+    ctx.fillStyle=shade;ctx.fillRect(0,0,420,440);
+    const tex=new THREE.CanvasTexture(canvas);tex.anisotropy=4;tex.encoding=THREE.sRGBEncoding;return tex;
+  }
+  function makeFloatingText(lines){
+    const canvas=document.createElement('canvas');canvas.width=760;canvas.height=420;
+    const ctx=canvas.getContext('2d');ctx.clearRect(0,0,760,420);
+    ctx.shadowColor='rgba(15,22,16,.42)';ctx.shadowBlur=18;ctx.shadowOffsetY=4;
+    ctx.fillStyle='#f5f5f2';ctx.textAlign='left';ctx.textBaseline='middle';
+    const three=lines.length>=3,size=three?46:62,lineHeight=three?52:66;
+    ctx.font='700 '+size+'px Georgia,serif';
+    const startY=canvas.height/2-((lines.length-1)*lineHeight)/2;
+    lines.forEach((line,i)=>ctx.fillText(line,24,startY+i*lineHeight));
+    const tex=new THREE.CanvasTexture(canvas);tex.anisotropy=4;tex.encoding=THREE.sRGBEncoding;return tex;
+  }
+  function makePlayTexture(){
+    const canvas=document.createElement('canvas');canvas.width=160;canvas.height=160;
+    const ctx=canvas.getContext('2d');ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=10;
+    ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(80,80,42,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(73,66);ctx.lineTo(73,94);ctx.lineTo(95,80);ctx.closePath();ctx.fill();
+    return new THREE.CanvasTexture(canvas);
+  }
+
+  const reports=portfolioProjects.map(p=>({
+    m:p.short, lines:p.lines, tag:p.tag, c1:p.c1, c2:p.c2, image:p.image, id:p.id
+  }));
+  const cardGroups=[],playTex=makePlayTexture(),radius=5.1,angleStep=(Math.PI*2)/4.2,heightStep=.82;
+  reports.forEach((item,index)=>{
+    const group=new THREE.Group();
+    const cardGeo=new THREE.PlaneGeometry(3.45,2.08,32,32);
+    const cardMat=new THREE.ShaderMaterial({vertexShader:sharedVertexShader,fragmentShader:cardFragmentShader,transparent:true,side:THREE.DoubleSide,depthWrite:false,uniforms:{uTexture:{value:makeCardTexture(item)},uVelocity:{value:0},uCurveAmount:{value:.16},uFocus:{value:0},uOpacity:{value:0}}});
+    const cardMesh=new THREE.Mesh(cardGeo,cardMat);group.add(cardMesh);
+    const textGeo=new THREE.PlaneGeometry(3.1,1.72,24,24);
+    const textMat=new THREE.ShaderMaterial({vertexShader:sharedVertexShader,fragmentShader:floatingOverlayShader,transparent:true,side:THREE.FrontSide,depthWrite:false,uniforms:{uTexture:{value:makeFloatingText(item.lines)},uVelocity:{value:0},uCurveAmount:{value:.12},uFocus:{value:0},uOpacity:{value:0}}});
+    const textMesh=new THREE.Mesh(textGeo,textMat);textMesh.position.set(-.68,-.02,.28);group.add(textMesh);
+    const playGeo=new THREE.PlaneGeometry(.68,.68);
+    const playMat=new THREE.ShaderMaterial({vertexShader:sharedVertexShader,fragmentShader:floatingOverlayShader,transparent:true,side:THREE.FrontSide,depthWrite:false,uniforms:{uTexture:{value:playTex},uVelocity:{value:0},uCurveAmount:{value:0},uFocus:{value:0},uOpacity:{value:0}}});
+    const playMesh=new THREE.Mesh(playGeo,playMat);playMesh.position.set(0,0,.22);group.add(playMesh);
+    scene.add(group);cardGroups.push({group,cardMesh,textMesh,playMesh,index,data:item});
+  });
+
+  let currentProgress=0,targetProgress=0,velocity=0,isDragging=false,startX=0,startY=0,pointerMoved=0,hasExplored=true,cardsEntranceOpacity=0;
+  let lastPointer=null,hasInteracted=false;
+  const maxProgress=reports.length-1,raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+  const hideHint=()=>{if(hint)hint.classList.add('hidden')};
+  const down=e=>{if(!hasExplored||(e.button!==undefined&&e.button!==0))return;isDragging=true;startX=e.clientX;startY=e.clientY;pointerMoved=0;lastPointer={x:e.clientX,y:e.clientY};stage.classList.add('is-dragging');};
+  const move=e=>{if(!hasExplored||!isDragging)return;const dx=e.clientX-startX,dy=e.clientY-startY;pointerMoved+=Math.abs(dx)+Math.abs(dy);targetProgress=THREE.MathUtils.clamp(targetProgress+(-dx*.0035-dy*.0045),0,maxProgress);startX=e.clientX;startY=e.clientY;hideHint();hasInteracted=true;};
+  const pick=e=>{
+    const rect=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+    raycaster.setFromCamera(pointer,camera);
+    const hit=raycaster.intersectObjects(cardGroups.map(x=>x.cardMesh),false)[0];
+    if(hit){const item=cardGroups.find(x=>x.cardMesh===hit.object);if(item)openProject(item.data.id);}
+  };
+  const up=e=>{if(!hasExplored||!isDragging)return;isDragging=false;stage.classList.remove('is-dragging');if(pointerMoved<8&&e)pick(e);else targetProgress=Math.round(targetProgress);targetProgress=THREE.MathUtils.clamp(targetProgress,0,maxProgress);};
+  stage.addEventListener('pointerdown',down);
+  window.addEventListener('pointermove',move);
+  window.addEventListener('pointerup',up);
+  window.addEventListener('pointercancel',up);
+  stage.addEventListener('wheel',e=>{targetProgress=THREE.MathUtils.clamp(targetProgress+e.deltaY*.0018,0,maxProgress);targetProgress=THREE.MathUtils.clamp(targetProgress,0,maxProgress);hideHint();},{passive:true});
+  stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowUp'){targetProgress=THREE.MathUtils.clamp(Math.round(targetProgress)-1,0,maxProgress);e.preventDefault();}else if(e.key==='ArrowRight'||e.key==='ArrowDown'){targetProgress=THREE.MathUtils.clamp(Math.round(targetProgress)+1,0,maxProgress);e.preventDefault();}});
+  const resize=()=>{const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);};
+  const observer=window.ResizeObserver?new ResizeObserver(resize):null;if(observer)observer.observe(stage);else window.addEventListener('resize',resize);
+  let raf=0,disposed=false;
+  function animate(){
+    if(disposed)return;raf=requestAnimationFrame(animate);
+    const previous=currentProgress;currentProgress+=(targetProgress-currentProgress)*.065;velocity=currentProgress-previous;if(hasExplored)cardsEntranceOpacity+=(1-cardsEntranceOpacity)*.04;
+    centerGroup.rotation.y=currentProgress*.5+Math.sin(Date.now()*.0008)*.025;
+    shopeeIcon.rotation.y+=.0032;
+    centerGroup.position.x=THREE.MathUtils.lerp(0,-1.5,Math.max(0,currentProgress-(reports.length-1))*.2);
+    const activeIndex=Math.min(reports.length-1,Math.max(0,Math.round(currentProgress)));
+    if(monthLabel&&monthLabel.textContent!==reports[activeIndex].m)monthLabel.textContent=reports[activeIndex].m;
+    cardGroups.forEach(item=>{
+      const diff=item.index-currentProgress,angle=diff*angleStep;
+      item.group.position.x=Math.sin(angle)*radius;
+      item.group.position.z=Math.cos(angle)*radius;
+      item.group.position.y=diff*heightStep;
+      item.group.rotation.y=angle;
+      const normalizedZ=(item.group.position.z+radius)/(radius*2);
+      const focus=Math.pow(Math.max(0,normalizedZ),4);
+      const scale=THREE.MathUtils.lerp(.88,1.06,focus);item.group.scale.set(scale,scale,1);
+      const order=Math.round(normalizedZ*100);item.cardMesh.renderOrder=order;item.playMesh.renderOrder=order+1;item.textMesh.renderOrder=order+2;
+      const vel=velocity*6.5;
+      [item.cardMesh,item.textMesh,item.playMesh].forEach(mesh=>{mesh.material.uniforms.uVelocity.value=vel;mesh.material.uniforms.uFocus.value=focus;mesh.material.uniforms.uOpacity.value=cardsEntranceOpacity;});
+    });
+    renderer.render(scene,camera);
+  }
+  animate();
+  stage.dataset.threeCleanup='active';
+  window.addEventListener('pagehide',()=>{disposed=true;cancelAnimationFrame(raf);if(observer)observer.disconnect();renderer.dispose();});
+}
+try{initShopeeDragScene();if(!$('prodThreeScene')||!$('prodThreeScene').querySelector('canvas'))initFallbackOrbit();}
+catch(error){console.warn('3D scene fallback enabled:',error);$('shopeeDragScene').classList.remove('prod-three-ready');initFallbackOrbit();}
+</script>
+</body>
+</html>
