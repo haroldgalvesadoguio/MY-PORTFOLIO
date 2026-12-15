@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263d2d">
+<title>Automation Systems — Harold Breint</title>
+<style>
+:root{--forest:#263d2d;--forest2:#314b38;--peach:#efb18d;--cream:#edf0e4;--muted:#c3cbb8;--line:rgba(237,240,228,.24);--orange:#eea477}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--forest);color:var(--cream);font-family:Inter,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
+.hero{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 60% 52%,rgba(154,181,132,.19),transparent 42%),linear-gradient(120deg,#24392a,#304936 55%,#263b2d)}
+.brand{position:absolute;z-index:8;left:38px;top:30px;font-size:12px;line-height:1.12;font-weight:800;letter-spacing:-.2px}
+.hero-title{position:absolute;z-index:1;left:21%;top:34%;font:clamp(64px,12vw,184px)/.84 Georgia,serif;letter-spacing:-.065em;color:rgba(14,31,19,.42);pointer-events:none}
+.hero-title span{display:block;margin-left:7vw}
+.login-panel{position:absolute;z-index:6;left:7%;top:32%;width:min(260px,28vw);padding:18px 19px 15px;border:1px solid var(--line);background:rgba(225,235,218,.045);backdrop-filter:blur(8px);box-shadow:0 15px 40px rgba(0,0,0,.06)}
+.eyebrow{font-size:9px;font-weight:900;letter-spacing:2px;color:#d1d9c8;margin-bottom:16px}
+.login-panel input{width:100%;padding:10px 2px;border:0;border-bottom:1px solid rgba(235,240,226,.45);background:transparent;color:var(--cream);outline:none;font-size:11px;margin-bottom:8px}
+.login-panel input::placeholder{color:rgba(237,240,228,.72)}
+.signin{width:100%;border:0;border-bottom:1px solid rgba(235,240,226,.35);padding:12px 4px 11px;background:transparent;color:white;font-size:9px;font-weight:900;letter-spacing:1.4px;cursor:pointer}
+.intro{position:absolute;z-index:6;left:7%;top:64%;width:min(260px,29vw);font-size:11px;line-height:1.65;color:#e0e6d8}
+.intro:before{content:"";display:block;width:15px;height:1px;background:#edf0e4;margin-bottom:13px}
+.cta{position:absolute;z-index:9;left:16.5%;top:72%;padding:8px 0;border:0;border-bottom:1px solid rgba(239,240,226,.65);background:none;color:#fff;font-size:12px;font-weight:900;cursor:pointer}
+.stage{position:absolute;z-index:3;left:50%;top:51%;width:min(100%,1100px);height:min(72vh,630px);transform:translate(-50%,-50%);perspective:1400px;perspective-origin:50% 50%;touch-action:pan-y}
+.scene{position:absolute;inset:0;transform-style:preserve-3d}
+.center-logo{position:absolute;left:50%;top:51%;width:clamp(190px,25vw,330px);height:clamp(220px,31vw,365px);transform:translate(-50%,-50%);z-index:4;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 24px 28px rgba(0,0,0,.23))}
+.center-logo img{width:100%;height:100%;object-fit:contain}
+.orbit{position:absolute;left:50%;top:51%;transform-style:preserve-3d}
+.orbit-card{position:absolute;left:-130px;top:-79px;width:260px;height:158px;border:1px solid rgba(237,240,228,.35);border-top:2px solid var(--peach);background:rgba(29,48,35,.86);box-shadow:0 22px 55px rgba(0,0,0,.27);overflow:hidden;backdrop-filter:blur(8px);cursor:pointer;transform-style:preserve-3d;transition:border-color .2s,filter .2s}
+.orbit-card:hover,.orbit-card:focus-visible{border-color:#fff;filter:brightness(1.13);outline:none}
+.orbit-card img{display:block;width:100%;height:100%;object-fit:cover;opacity:.84}
+.orbit-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,31,21,.8),rgba(17,31,21,.12) 85%),linear-gradient(0deg,rgba(17,31,21,.55),transparent 70%)}
+.card-label{position:absolute;z-index:2;left:14px;bottom:13px;right:10px;text-align:left}
+.card-label small{display:block;font-size:7px;letter-spacing:1.7px;font-weight:900;color:#e4c3a9;margin-bottom:5px}
+.card-label strong{font:19px/1.05 Georgia,serif;font-weight:400;color:#f3f1e8}
+.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:rgba(232,238,222,.65);font-size:8px;letter-spacing:2px;z-index:5}
+.bottom-mark{position:absolute;bottom:13px;left:0;right:0;text-align:center;font:11px Georgia,serif;letter-spacing:2px;color:rgba(243,243,230,.8);z-index:7}
+.projects{background:#f0f1ec;color:#26332a;padding:100px max(6vw,24px) 90px}
+.section-head{max-width:1200px;margin:0 auto 30px;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.section-head small{font-size:9px;letter-spacing:2px;font-weight:900;color:#73816e}
+.section-head h2{font:clamp(36px,6vw,70px)/.95 Georgia,serif;font-weight:400;margin:10px 0 0;letter-spacing:-2px}
+.section-head p{max-width:330px;font-size:12px;line-height:1.6;color:#647064}
+.project-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.project{background:#fff;border:1px solid #dce1d8;min-width:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.project:hover{transform:translateY(-4px);box-shadow:0 18px 35px rgba(31,49,35,.12)}
+.project img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#dfe5dc}
+.project-info{padding:15px}
+.project-info small{font-size:8px;font-weight:900;letter-spacing:1.4px;color:#839080}
+.project-info h3{font:21px Georgia,serif;font-weight:400;margin:8px 0}
+.project-info p{font-size:11px;line-height:1.55;color:#697469;min-height:35px}
+.project-info a{display:inline-block;margin-top:5px;font-size:9px;font-weight:900;letter-spacing:1.1px;border-bottom:1px solid #263d2d;padding-bottom:4px}
+.detail{display:none;max-width:1200px;margin:20px auto 0;background:#fff;padding:20px;border:1px solid #dce1d8}
+.detail.open{display:block}.detail h3{font:28px Georgia,serif;font-weight:400;margin:0 0 8px}.detail p{font-size:12px;color:#667164}
+.footer{background:#203326;color:#cbd4c5;text-align:center;padding:28px;font-size:9px;letter-spacing:.6px}
+@media(max-width:760px){
+ .hero{min-height:900px}.brand{left:22px;top:20px}.hero-title{left:8%;top:22%;font-size:clamp(56px,16vw,106px)}.hero-title span{margin-left:5vw}
+ .login-panel{left:22px;top:37%;width:220px}.intro{left:22px;top:64%;width:220px}.cta{left:22px;top:76%}
+ .stage{top:49%;height:390px;width:100%;opacity:.82}.center-logo{top:52%;width:190px;height:235px}.orbit-card{width:180px;height:112px;left:-90px;top:-56px}.card-label{left:9px;bottom:8px}.card-label strong{font-size:15px}
+ .hint{bottom:26px;font-size:7px}.bottom-mark{bottom:8px}
+ .projects{padding:65px 18px}.section-head{display:block}.section-head p{margin-top:16px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.project-info{padding:10px}.project-info h3{font-size:17px}.project-info p{font-size:10px}
+}
+@media(max-width:430px){.project-grid{grid-template-columns:1fr}.project img{aspect-ratio:16/9}.stage{top:50%}.orbit-card{width:160px;left:-80px;height:102px;top:-51px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="hero" id="home">
+ <div class="brand">Automation<br>Systems</div>
+ <div class="hero-title">Web<span>Management</span></div>
+ <div class="login-panel">
+  <div class="eyebrow">WELCOME</div>
+  <div class="eyebrow" style="font-size:8px;letter-spacing:1px;margin-top:-10px;margin-bottom:8px">HAROLD BREINT · AUTOMATION PORTFOLIO</div>
+  <div style="font-size:11px;color:rgba(237,240,228,.8);line-height:1.55">A collection of warehouse tools, dashboards, and workflow systems built to make daily operations faster and clearer.</div>
+ </div>
+ <div class="intro">Independent development focused on warehouse operations — productivity, quality control, parcel sorting, and practical automation.</div>
+ <button class="cta" id="viewPortfolio">VIEW MY PORTFOLIO ↗</button>
+ <div class="stage" id="orbitStage" aria-label="Interactive project preview carousel">
+  <div class="scene" id="orbitScene">
+   <div class="center-logo"><img src="https://raw.githubusercontent.com/haroldgalvesadoguio/prod-admin-control-panel/main/public/assets/shopee-centerpiece-clean.webp" alt="Shopee emblem"></div>
+   <div class="orbit" id="orbit"></div>
+  </div>
+  <div class="hint">DRAG · SCROLL · EXPLORE PROJECTS</div>
+ </div>
+ <div class="bottom-mark">AUTOMATION SYSTEMS / 2026</div>
+</section>
+<section class="projects" id="projects">
+ <div class="section-head"><div><small>SELECTED WORK / 2026</small><h2>My Portfolio</h2></div><p>Purpose-built systems for real warehouse workflows. Explore the projects and see how each tool supports day-to-day operations.</p></div>
+ <div class="project-grid" id="projectGrid"></div>
+ <div class="detail" id="projectDetail"><h3 id="detailTitle"></h3><p id="detailDescription"></p><a id="detailLink" href="#" target="_blank" rel="noopener">OPEN LIVE PROJECT ↗</a></div>
+</section>
+<footer class="footer">© 2026 HaroldBreint/GrachelleClareza. All Rights Reserved.</footer>
+<script>
+const projects=[
+ {name:"PROD Management",category:"PRODUCTIVITY / REPORTING",desc:"Agent productivity tracking and production-per-hour reporting.",image:"https://placehold.co/900x560/263d2d/edf0e4?text=PROD+MANAGEMENT",url:"https://prod-admin-control-panel.galvesadoguio.workers.dev/"},
+ {name:"RR Scanning × Monitoring",category:"PARCEL OPERATIONS",desc:"Return parcel scanning, sorting, and operational monitoring in one workflow.",image:"https://placehold.co/900x560/314b38/edf0e4?text=RR+SCANNING",url:"https://rr-sorting-scanning.pages.dev/"},
+ {name:"SBS QC Remarks",category:"QUALITY CONTROL",desc:"A dedicated QC remarks workflow designed to make checking faster.",image:"https://placehold.co/900x560/1c4567/edf0e4?text=SBS+QC+REMARKS",url:"https://sbs-qc-remarks.galvesadoguio.workers.dev/"},
+ {name:"Equipment Management",category:"EQUIPMENT / TRACKING",desc:"Equipment scan in/out records and equipment activity monitoring.",image:"https://placehold.co/900x560/574964/edf0e4?text=EQUIPMENT+LOG",url:""},
+ {name:"File Merger",category:"FILE UTILITIES",desc:"A straightforward tool for combining files and preparing focused exports.",image:"https://placehold.co/900x560/526b59/edf0e4?text=FILE+MERGER",url:"https://file-merger-haroldgalvesadoguio.workers.dev/"},
+ {name:"RTN Crate Scanner",category:"RETURN SORTING",desc:"A scanning workflow for return parcels and crate organization.",image:"https://placehold.co/900x560/9b6a4d/edf0e4?text=RTN+CRATE+SCANNER",url:""},
+ {name:"Live Task Monitoring",category:"TASK MANAGEMENT",desc:"A live view of operational tasks and activity progress.",image:"https://placehold.co/900x560/485c70/edf0e4?text=LIVE+TASK+MONITORING",url:""},
+ {name:"Image Compressor Studio",category:"FILE UTILITIES",desc:"Compress and prepare image files through a browser-based tool.",image:"https://placehold.co/900x560/566d71/edf0e4?text=IMAGE+COMPRESSOR",url:"https://image-compressor-byharold.galvesadoguio.workers.dev/"},
+ {name:"PAYROLL",category:"WORKFORCE / PAYROLL",desc:"A payroll management application built for structured workforce records.",image:"https://placehold.co/900x560/435b44/edf0e4?text=PAYROLL",url:"https://haroldbreint-payroll.pages.dev/"},
+ {name:"SKU Finder",category:"WMS / ITEM LOOKUP",desc:"Find SKU details and item descriptions from warehouse management data.",image:"https://placehold.co/900x560/596d7e/edf0e4?text=SKU+FINDER",url:""},
+ {name:"RTS Sorting",category:"PARCEL SORTING",desc:"A focused RTS sorting workflow for high-volume parcel handling.",image:"https://placehold.co/900x560/82684e/edf0e4?text=RTS+SORTING",url:""},
+ {name:"Centralized Disposition Sorting",category:"DISPOSITION / APPCOM / LOSS",desc:"Centralized sorting support for disposition categories and parcel handling.",image:"https://placehold.co/900x560/705d54/edf0e4?text=DISPOSITION+SORTING",url:""},
+ {name:"RTN – OSN Finder",category:"WMS / ORDER LOOKUP",desc:"A utility for finding OSNs from unreadable, erased, or unscannable parcel labels.",image:"https://placehold.co/900x560/536d6a/edf0e4?text=RTN+OSN+FINDER",url:""},
+ {name:"CR Tasking & Activity Monitoring",category:"TASK MANAGEMENT",desc:"Task assignment and activity monitoring for customer return operations.",image:"https://placehold.co/900x560/4c6255/edf0e4?text=CR+TASK+MONITORING",url:""},
+ {name:"Done QC × Dispute × N/A Sorting",category:"QUALITY / DISPUTE OPERATIONS",desc:"A time-bound sorting support tool created for a focused warehouse operation.",image:"https://placehold.co/900x560/655c4a/edf0e4?text=QC+DISPUTE+SORTING",url:""}
+];
+const orbit=document.getElementById('orbit'),grid=document.getElementById('projectGrid'),detail=document.getElementById('projectDetail');
+function showProject(p){document.getElementById('detailTitle').textContent=p.name;document.getElementById('detailDescription').textContent=p.desc;const a=document.getElementById('detailLink');if(p.url){a.href=p.url;a.style.display='inline-block'}else{a.removeAttribute('href');a.style.display='none'}detail.classList.add('open');detail.scrollIntoView({behavior:'smooth',block:'nearest'})}
+projects.forEach((p,i)=>{
+ const card=document.createElement('button');card.className='orbit-card';card.type='button';card.setAttribute('aria-label','Preview '+p.name);
+ card.innerHTML='<img src="'+p.image+'" alt="" draggable="false"><span class="card-label"><small>'+String(i+1).padStart(2,'0')+' / '+p.category+'</small><strong>'+p.name+'</strong></span>';
+ card.addEventListener('click',()=>showProject(p));orbit.appendChild(card);
+ const article=document.createElement('article');article.className='project';article.innerHTML='<img src="'+p.image+'" alt="'+p.name+'" loading="lazy"><div class="project-info"><small>'+p.category+'</small><h3>'+p.name+'</h3><p>'+p.desc+'</p><a href="'+(p.url||'#')+'" '+(p.url?'target="_blank" rel="noopener"':'')+'>'+ (p.url?'OPEN LIVE PROJECT ↗':'VIEW DETAILS ↗')+'</a></div>';
+ article.addEventListener('click',e=>{if(e.target.tagName==='A'&&p.url)return;showProject(p)});grid.appendChild(article);
+});
+const orbitCards=[...orbit.children],n=orbitCards.length,step=360/n,radius=window.innerWidth<760?245:440;
+let angle=0,target=0,drag=false,lastX=0;
+function norm(a){return ((a+180)%360+360)%360-180}
+function animate(){angle+=(target-angle)*.085;orbitCards.forEach((el,i)=>{const a=norm(i*step+angle),rad=a*Math.PI/180,x=Math.sin(rad)*radius,z=Math.cos(rad)*radius;const scale=0.78+((z+radius)/(2*radius))*.22;el.style.transform='translate3d('+x+'px,0,'+z+'px) rotateY('+(-a*.14)+'deg) scale('+scale+')';el.style.zIndex=String(Math.round(z+radius)+10);el.style.opacity=String(.5+((z+radius)/(2*radius))*.5)});requestAnimationFrame(animate)}animate();
+const stage=document.getElementById('orbitStage');
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.orbit-card'))return;drag=true;lastX=e.clientX;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;target+=dx*.22});
+stage.addEventListener('pointerup',()=>{if(!drag)return;drag=false;target=Math.round(target/step)*step});
+stage.addEventListener('pointercancel',()=>drag=false);
+stage.addEventListener('wheel',e=>{target-=e.deltaY*.11},{passive:true});
+document.getElementById('viewPortfolio').onclick=()=>document.getElementById('projects').scrollIntoView({behavior:'smooth'});
+window.addEventListener('resize',()=>{const r=window.innerWidth<760?245:440;/* radius follows next render cycle */});
+</script>
+</body></html>
