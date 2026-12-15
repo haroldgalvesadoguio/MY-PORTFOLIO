@@ -18,12 +18,21 @@ html,body{margin:0;min-height:100%;background:#3a4937;color:#f4f3ef;font-family:
 <script>
 (async()=>{
   try{
-    if(!('DecompressionStream' in window)) throw new Error('This browser does not support compressed portfolio loading. Please open the site in an updated Chrome, Edge, or Firefox browser.');
-    const response=await fetch('./portfolio-source.html.gz',{cache:'no-cache'});
-    if(!response.ok) throw new Error('The portfolio source file could not be loaded ('+response.status+').');
-    const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
+    if(!('DecompressionStream' in window)) throw new Error('Please open this portfolio in an up-to-date Chrome, Edge, or Firefox browser.');
+    const urls=Array.from({length:8},(_,i)=>'./portfolio-source.part-'+String(i+1).padStart(2,'0')+'.txt');
+    const parts=await Promise.all(urls.map(async url=>{
+      const response=await fetch(url,{cache:'no-cache'});
+      if(!response.ok) throw new Error('Could not load '+url+' ('+response.status+').');
+      return (await response.text()).replace(/\\s/g,'');
+    }));
+    const binary=atob(parts.join(''));
+    const bytes=new Uint8Array(binary.length);
+    for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
     const html=await new Response(stream).text();
-    if(!html.includes('function createShopee3DIcon')||!html.includes('VIEW MY PORTFOLIO')) throw new Error('The portfolio source did not pass its integrity check.');
+    if(!html.includes('function createShopee3DIcon')||!html.includes('VIEW MY PORTFOLIO')||!html.includes('SBS QC Remarks')) {
+      throw new Error('The portfolio source did not pass its integrity check.');
+    }
     document.open();
     document.write(html);
     document.close();
