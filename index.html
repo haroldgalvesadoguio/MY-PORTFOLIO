@@ -1,46 +1,2201 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#3a4937">
-<title>My Portfolio — Harold Breint</title>
-<style>
-html,body{margin:0;min-height:100%;background:#3a4937;color:#f4f3ef;font-family:Arial,sans-serif}
-#boot{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
-#boot div{max-width:400px;font-size:12px;line-height:1.7;letter-spacing:.4px}
-#boot strong{display:block;margin-bottom:10px;font:600 24px Georgia,serif}
-#boot small{display:block;margin-top:12px;color:#c9d2c2}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio — 3D Interactive Operations Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: radial-gradient(circle at 52% 45%, #586d54 0%, #3a4937 100%);
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #f4f3ef;
+      user-select: none;
+    }
+    body.explore-active { cursor: grab; }
+    body.explore-active:active { cursor: grabbing; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+
+    .vignette {
+      position: fixed; inset: 0; pointer-events: none; z-index: 4;
+      background: radial-gradient(circle, transparent 52%, rgba(18, 24, 17, 0.48) 100%);
+    }
+
+    /* Top-Left Brand Title */
+    .brand-logo {
+      position: fixed; top: 36px; left: 42px; z-index: 20;
+      font-size: 13px; font-weight: 700; line-height: 1.15; letter-spacing: 0.3px;
+      color: #f4f3ef; pointer-events: none;
+    }
+
+    /* Giant Serif Background Title behind 3D Centerpiece */
+    .hero-bg-title {
+      position: fixed; top: 46%; left: 48%; transform: translate(-50%, -50%);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(74px, 10.5vw, 148px);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: rgba(25, 34, 24, 0.34);
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-bg-title .line-2 {
+      display: block;
+      margin-left: 1.1em;
+    }
+    .hero-bg-title.hidden {
+      opacity: 0;
+      transform: translate(-50%, -54%) scale(0.96);
+    }
+
+    /* INTRO & LOGIN OVERLAY */
+    .intro-overlay {
+      position: fixed;
+      left: 7%;
+      top: 38%;
+      width: 300px;
+      z-index: 20;
+      transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .intro-overlay.hidden {
+      opacity: 0;
+      transform: translateY(-16px);
+      pointer-events: none;
+    }
+
+    .short-divider {
+      width: 16px; height: 1.5px;
+      background: rgba(244, 243, 239, 0.75);
+      margin-bottom: 16px;
+    }
+    .intro-desc {
+      font-size: 12.5px; line-height: 1.7;
+      color: rgba(244, 243, 239, 0.88);
+      margin-bottom: 26px;
+    }
+    .timeline-tag { font-size: 10px; letter-spacing: 3.5px; opacity: 0.78; margin-bottom: 6px; text-transform: uppercase; }
+    .month-label {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 48px); font-weight: 700; line-height: 1.08;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      padding: 0 24px;
+    }
+
+    .login-box {
+      margin-bottom: 24px;
+      padding: 18px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+    }
+    .login-header {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(244, 243, 239, 0.65);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .input-group { margin-bottom: 12px; }
+    .input-group input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(244, 243, 239, 0.32);
+      padding: 8px 2px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    .input-group input::placeholder { color: rgba(244, 243, 239, 0.55); }
+    .input-group input:focus { border-bottom-color: #ffffff; }
+
+    .short-divider {
+      width: 16px; height: 1.5px;
+      background: rgba(244, 243, 239, 0.75);
+      margin-bottom: 16px;
+    }
+    .intro-desc {
+      font-size: 12px; line-height: 1.65;
+      color: rgba(244, 243, 239, 0.85);
+      margin-bottom: 24px;
+    }
+
+    .explore-btn-wrap { display: flex; justify-content: flex-end; }
+    .explore-btn {
+      background: transparent; border: none; color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.4px;
+      cursor: pointer; padding: 6px 0 8px 0; position: relative;
+    }
+    .explore-btn::after {
+      content: ''; position: absolute; bottom: 0; right: 0;
+      width: 125%; height: 1.5px; background: rgba(255, 255, 255, 0.8);
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s;
+    }
+    .explore-btn:hover::after { width: 150%; background: #ffffff; }
+
+    /* Center "Drag" Transition Prompt */
+    .drag-prompt {
+      position: fixed; top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      z-index: 15; text-align: center; pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drag-prompt.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .drag-prompt-row { display: flex; align-items: center; justify-content: center; gap: 36px; }
+    .drag-line { width: 140px; height: 1px; background: rgba(255, 255, 255, 0.35); }
+    .drag-word {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px; font-weight: 700; color: #ffffff; line-height: 1;
+      text-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+    .drag-sub {
+      font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+      margin-top: 10px; opacity: 0.85; font-weight: 600;
+    }
+
+    /* Timeline Top Bar */
+    .ui-top {
+      position: fixed; top: 36px; left: 0; width: 100%;
+      display: flex; justify-content: center; align-items: center; gap: 22px;
+      pointer-events: none; z-index: 10; font-size: 11px; letter-spacing: 3px;
+      font-weight: 600; color: rgba(244, 243, 239, 0.85);
+      opacity: 0; transition: opacity 0.8s ease;
+    }
+    .ui-top.visible { opacity: 1; }
+    .progress-bar { width: 240px; height: 1px; background: rgba(255,255,255,0.25); position: relative; }
+    .progress-fill { height: 2px; background: #ffffff; width: 0%; position: absolute; top: -0.5px; }
+
+    /* Timeline Bottom Month Display */
+    .ui-bottom {
+      position: fixed; bottom: 32px; width: 100%; text-align: center;
+      pointer-events: none; z-index: 10;
+      opacity: 0; transition: opacity 0.8s ease;
+    }
+    .ui-bottom.visible { opacity: 1; }
+
+    /* Bottom Corners */
+    .bottom-left-controls {
+      position: fixed; bottom: 34px; left: 42px; z-index: 20;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .audio-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: rgba(255,255,255,0.8); cursor: pointer;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(6px);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .audio-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+    .export-glb-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      color: rgba(244, 243, 239, 0.92);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+    .export-glb-btn:hover {
+      background: rgba(238, 77, 45, 0.28);
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: translateY(-1px);
+    }
+    .export-glb-btn:active {
+      transform: translateY(0);
+    }
+
+    .social-links {
+      position: fixed; bottom: 36px; right: 42px; z-index: 20;
+      display: flex; gap: 24px; font-size: 10px; font-weight: 600;
+      letter-spacing: 1.5px; color: rgba(244, 243, 239, 0.75);
+    }
+    .social-links span { cursor: pointer; position: relative; }
+    .social-links span:first-child::before {
+      content: ''; position: absolute; top: -12px; left: 0;
+      width: 14px; height: 1px; background: rgba(255,255,255,0.6);
+    }
+
+    /* Outro Panel */
+    .outro-panel {
+      position: fixed; right: 12%; top: 50%; transform: translateY(-45%);
+      max-width: 340px; opacity: 0; transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none; z-index: 10;
+    }
+    .outro-panel.visible { opacity: 1; transform: translateY(-50%); pointer-events: auto; }
+    .outro-panel h2 {
+      font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700;
+      margin-bottom: 14px; line-height: 1.15;
+    }
+    .outro-panel p {
+      font-size: 13px; line-height: 1.7; color: rgba(244, 243, 239, 0.85); margin-bottom: 22px;
+    }
+    .outro-panel a {
+      display: inline-block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.7);
+      padding-bottom: 6px;
+    }
+    .outro-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 22px;
+    }
+    .outro-panel a.outro-guide-link {
+      border-bottom-color: rgba(238, 77, 45, 0.85);
+      color: #f4f3ef;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .outro-panel a.outro-guide-link:hover {
+      color: #ffffff;
+      border-bottom-color: #ee4d2d;
+    }
+
+    /* Top-Right Minimal Guide Trigger (Matches Brand Logo Scale & Aesthetic) */
+    .guide-trigger {
+      position: fixed; top: 36px; right: 42px; z-index: 25;
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 2.4px;
+      text-transform: uppercase; color: #f4f3ef;
+      cursor: pointer; padding: 6px 2px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .guide-trigger::before {
+      content: ''; display: inline-block; width: 22px; height: 1px;
+      background: rgba(244, 243, 239, 0.72);
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+    }
+    .guide-trigger:hover::before {
+      width: 32px; background: #ee4d2d;
+    }
+    .guide-trigger:hover { opacity: 1; }
+
+    /* Pointer cursor override when hovering clickable 3D card */
+    body.card-hover { cursor: pointer !important; }
+
+    /* Audio active subtle glow */
+    .audio-btn.active {
+      border-color: rgba(238, 77, 45, 0.8);
+      background: rgba(238, 77, 45, 0.2);
+      color: #ffffff;
+    }
+
+    /* SHARED EDITORIAL OLIVE-SAGE GLASSMORPHIC MODAL BACKDROP */
+    .editorial-modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: center;
+      padding: 28px;
+      background: rgba(20, 27, 19, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-modal-backdrop.open {
+      opacity: 1; pointer-events: auto;
+    }
+
+    /* Custom Slim Sage/Cream Scrollbar */
+    .editorial-scroll::-webkit-scrollbar { width: 5px; }
+    .editorial-scroll::-webkit-scrollbar-track { background: rgba(244, 243, 239, 0.04); border-radius: 99px; }
+    .editorial-scroll::-webkit-scrollbar-thumb { background: rgba(244, 243, 239, 0.26); border-radius: 99px; }
+    .editorial-scroll::-webkit-scrollbar-thumb:hover { background: rgba(238, 77, 45, 0.72); }
+
+    /* Circular Minimal Close Button */
+    .modal-close-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(244, 243, 239, 0.22);
+      background: rgba(244, 243, 239, 0.05);
+      color: #f4f3ef; font-size: 20px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    .modal-close-btn:hover {
+      background: rgba(238, 77, 45, 0.25);
+      border-color: rgba(238, 77, 45, 0.85);
+      transform: rotate(90deg);
+    }
+
+    /* 1. EDITORIAL ACTION GUIDE MODAL */
+    .guide-modal-panel {
+      width: min(760px, 100%);
+      max-height: 86vh;
+      display: flex; flex-direction: column;
+      background: rgba(36, 47, 34, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(244, 243, 239, 0.16);
+      border-radius: 16px;
+      box-shadow: 0 32px 80px rgba(10, 15, 9, 0.55);
+      overflow: hidden;
+      transform: translateY(20px) scale(0.98);
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-modal-backdrop.open .guide-modal-panel {
+      transform: translateY(0) scale(1);
+    }
+    .guide-modal-header {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+      padding: 28px 34px 20px 34px;
+      border-bottom: 1px solid rgba(244, 243, 239, 0.12);
+    }
+    .modal-eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 2.8px;
+      text-transform: uppercase; color: rgba(244, 243, 239, 0.62);
+      margin-bottom: 8px;
+    }
+    .modal-eyebrow .accent-dot {
+      display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+      background: #ee4d2d; margin-right: 8px; vertical-align: middle;
+    }
+    .guide-modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.6vw, 40px); font-weight: 700;
+      line-height: 1.08; color: #f4f3ef;
+    }
+    .guide-modal-body {
+      padding: 26px 34px 34px 34px;
+      overflow-y: auto;
+    }
+    .guide-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 600; color: #f4f3ef;
+      margin-bottom: 10px;
+    }
+    .guide-lead {
+      font-size: 13.5px; line-height: 1.72;
+      color: rgba(244, 243, 239, 0.8);
+      margin-bottom: 26px; max-width: 62ch;
+    }
+    .guide-list {
+      list-style: none; display: flex; flex-direction: column;
+    }
+    .guide-item {
+      display: grid; grid-template-columns: 44px 1fr auto; gap: 14px;
+      align-items: center;
+      padding: 15px 12px;
+      border-top: 1px solid rgba(244, 243, 239, 0.12);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.22s ease, border-color 0.22s ease;
+    }
+    .guide-item:hover {
+      background: rgba(244, 243, 239, 0.07);
+    }
+    .guide-item:last-child {
+      border-bottom: 1px solid rgba(244, 243, 239, 0.12);
+    }
+    .guide-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 700;
+      color: #ee4d2d; line-height: 1.2;
+    }
+    .guide-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px; font-weight: 700; color: #f4f3ef;
+      margin-bottom: 4px; line-height: 1.25;
+    }
+    .guide-item p {
+      font-size: 12.5px; line-height: 1.55;
+      color: rgba(244, 243, 239, 0.76);
+    }
+    .guide-item-tag {
+      font-size: 9.5px; font-weight: 700; letter-spacing: 1.6px;
+      text-transform: uppercase; color: rgba(244, 243, 239, 0.78);
+      padding: 5px 10px; border-radius: 99px;
+      border: 1px solid rgba(244, 243, 239, 0.18);
+      background: rgba(244, 243, 239, 0.04);
+      white-space: nowrap;
+    }
+
+    /* 2. TWO-COLUMN PROJECT DETAIL MODAL */
+    .detail-modal-panel {
+      width: min(1040px, 100%);
+      max-height: 88vh;
+      display: grid; grid-template-columns: 0.96fr 1.14fr;
+      background: rgba(36, 46, 34, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(244, 243, 239, 0.16);
+      border-radius: 18px;
+      box-shadow: 0 34px 86px rgba(10, 15, 9, 0.58);
+      overflow: hidden;
+      transform: translateY(22px) scale(0.97);
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-modal-backdrop.open .detail-modal-panel {
+      transform: translateY(0) scale(1);
+    }
+    .detail-media-col {
+      padding: 26px;
+      display: flex; flex-direction: column; gap: 16px;
+      background: rgba(24, 32, 23, 0.55);
+      border-right: 1px solid rgba(244, 243, 239, 0.12);
+    }
+    .detail-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 10;
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(244, 243, 239, 0.16);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px;
+      background: #243022;
+    }
+    .detail-stage-tag {
+      position: absolute; top: 10px; right: 16px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(54px, 6vw, 84px); font-weight: 800;
+      color: rgba(244, 243, 239, 0.1); line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+    .detail-stage-top {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .detail-stage-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 11px; border-radius: 99px;
+      background: rgba(18, 25, 17, 0.55);
+      border: 1px solid rgba(244, 243, 239, 0.18);
+      font-size: 9.5px; font-weight: 700; letter-spacing: 1.8px;
+      text-transform: uppercase; color: #f4f3ef;
+    }
+    .detail-stage-asset-ref {
+      font-size: 9px; font-weight: 600; letter-spacing: 0.8px;
+      color: rgba(244, 243, 239, 0.68);
+      background: rgba(18, 25, 17, 0.42);
+      padding: 4px 9px; border-radius: 6px;
+      border: 1px solid rgba(244, 243, 239, 0.12);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .detail-stage-kpi-wrap {
+      position: relative; z-index: 2;
+      margin: auto 0;
+    }
+    .detail-stage-kpi-val {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.2vw, 42px); font-weight: 700;
+      color: #ffffff; line-height: 1.05;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .detail-stage-kpi-sub {
+      font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase;
+      color: rgba(244, 243, 239, 0.78); margin-top: 6px;
+    }
+    .detail-stage-bars {
+      position: relative; z-index: 2;
+      display: flex; align-items: flex-end; gap: 6px; height: 28px;
+    }
+    .detail-stage-bar {
+      flex: 1; border-radius: 3px 3px 0 0;
+      background: linear-gradient(180deg, rgba(238, 77, 45, 0.85), rgba(244, 243, 239, 0.28));
+      transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .detail-stats-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    .detail-stat-box {
+      padding: 12px 13px; border-radius: 10px;
+      background: rgba(244, 243, 239, 0.05);
+      border: 1px solid rgba(244, 243, 239, 0.12);
+    }
+    .detail-stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px; font-weight: 700; color: #f4f3ef;
+      margin-bottom: 3px; line-height: 1.2;
+    }
+    .detail-stat-lbl {
+      font-size: 9.5px; letter-spacing: 1.2px; text-transform: uppercase;
+      color: rgba(244, 243, 239, 0.62);
+    }
+
+    .detail-info-col {
+      padding: 28px 30px;
+      display: flex; flex-direction: column;
+      overflow-y: auto; max-height: 88vh;
+    }
+    .detail-info-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .detail-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 99px;
+      background: rgba(244, 243, 239, 0.07);
+      border: 1px solid rgba(244, 243, 239, 0.16);
+      font-size: 10px; font-weight: 700; letter-spacing: 2.2px;
+      text-transform: uppercase; color: #f4f3ef;
+    }
+    .detail-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 2.7vw, 33px); font-weight: 700;
+      line-height: 1.14; color: #f4f3ef;
+      margin-bottom: 12px;
+    }
+    .detail-narrative {
+      font-size: 13px; line-height: 1.7;
+      color: rgba(244, 243, 239, 0.84);
+      margin-bottom: 18px;
+    }
+    .detail-highlights {
+      list-style: none; display: flex; flex-direction: column; gap: 8px;
+      margin-bottom: 20px;
+    }
+    .detail-highlights li {
+      position: relative; padding-left: 16px;
+      font-size: 12.5px; line-height: 1.55;
+      color: rgba(244, 243, 239, 0.86);
+    }
+    .detail-highlights li::before {
+      content: ''; position: absolute; left: 0; top: 8px;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #ee4d2d;
+    }
+
+    /* Wave Tabs & Breakdown Table for High-Volume Sorting Projects */
+    .detail-waves-wrap {
+      margin-bottom: 20px;
+      padding: 14px 16px; border-radius: 12px;
+      background: rgba(24, 32, 23, 0.45);
+      border: 1px solid rgba(244, 243, 239, 0.12);
+    }
+    .wave-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .wave-tab-btn {
+      padding: 6px 12px; border-radius: 99px;
+      border: 1px solid rgba(244, 243, 239, 0.18);
+      background: rgba(244, 243, 239, 0.04);
+      color: rgba(244, 243, 239, 0.78);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .wave-tab-btn.active, .wave-tab-btn:hover {
+      background: rgba(238, 77, 45, 0.24);
+      border-color: rgba(238, 77, 45, 0.85);
+      color: #ffffff;
+    }
+    .wave-header-row {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 1px solid rgba(244, 243, 239, 0.1);
+    }
+    .wave-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.4px;
+      text-transform: uppercase; color: rgba(244, 243, 239, 0.9);
+    }
+    .wave-total {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px; font-weight: 700; color: #ee4d2d;
+    }
+    .wave-table {
+      width: 100%; border-collapse: collapse;
+    }
+    .wave-table tr {
+      border-bottom: 1px solid rgba(244, 243, 239, 0.08);
+    }
+    .wave-table tr:last-child { border-bottom: none; }
+    .wave-table td {
+      padding: 6px 2px; font-size: 12px;
+      color: rgba(244, 243, 239, 0.84);
+    }
+    .wave-table td:last-child {
+      text-align: right; font-weight: 700; color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .detail-footer-nav {
+      margin-top: auto; padding-top: 18px;
+      border-top: 1px solid rgba(244, 243, 239, 0.12);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .detail-nav-group {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .editorial-pill-btn {
+      padding: 9px 15px; border-radius: 99px;
+      border: 1px solid rgba(244, 243, 239, 0.22);
+      background: rgba(244, 243, 239, 0.05);
+      color: #f4f3ef;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 1.4px;
+      text-transform: uppercase; cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+    .editorial-pill-btn:hover {
+      background: rgba(244, 243, 239, 0.14);
+      border-color: rgba(244, 243, 239, 0.55);
+      transform: translateY(-1px);
+    }
+    .editorial-pill-btn.accent {
+      border-color: rgba(238, 77, 45, 0.72);
+      background: rgba(238, 77, 45, 0.18);
+    }
+    .editorial-pill-btn.accent:hover {
+      background: rgba(238, 77, 45, 0.34);
+      border-color: #ee4d2d;
+    }
+
+    @media (max-width: 860px) {
+      .detail-modal-panel {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .detail-media-col { border-right: none; border-bottom: 1px solid rgba(244, 243, 239, 0.12); }
+      .detail-info-col { max-height: none; overflow-y: visible; }
+      .detail-stats-grid { grid-template-columns: 1fr 1fr; }
+      .guide-modal-header, .guide-modal-body { padding-left: 22px; padding-right: 22px; }
+      .guide-item { grid-template-columns: 36px 1fr; }
+      .guide-item-tag { display: none; }
+    }
+  </style>
 </head>
 <body>
-<div id="boot"><div><strong>Web Management</strong>Loading the interactive portfolio experience…<small>3D project showcase · Harold Breint</small></div></div>
-<script>
-(async()=>{
-  try{
-    if(!('DecompressionStream' in window)) throw new Error('Please open this portfolio in an up-to-date Chrome, Edge, or Firefox browser.');
-    const urls=Array.from({length:8},(_,i)=>'./portfolio-source.part-'+String(i+1).padStart(2,'0')+'.txt');
-    const parts=await Promise.all(urls.map(async url=>{
-      const response=await fetch(url,{cache:'no-cache'});
-      if(!response.ok) throw new Error('Could not load '+url+' ('+response.status+').');
-      return (await response.text()).replaceAll(' ','').replaceAll('\\n','').replaceAll('\\r','').replaceAll('\\t','');
-    }));
-    const binary=atob(parts.join(''));
-    const bytes=new Uint8Array(binary.length);
-    for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
-    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    const html=await new Response(stream).text();
-    if(!html.includes('function createShopee3DIcon')||!html.includes('VIEW MY PORTFOLIO')||!html.includes('SBS QC Remarks')) {
-      throw new Error('The portfolio source did not pass its integrity check.');
+
+  <div class="vignette"></div>
+
+  <div class="brand-logo">My<br>Portfolio</div>
+
+  <!-- Top-Right Minimal Editorial Index Trigger -->
+  <button type="button" class="guide-trigger" id="guideTriggerBtn" onclick="openIndexModal()" aria-label="Open All 11 Projects Index">Index</button>
+
+  <div class="hero-bg-title" id="heroBgTitle">
+    My
+    <span class="line-2">Portfolio</span>
+  </div>
+
+  <!-- INTRO OVERLAY -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="short-divider"></div>
+
+    <p class="intro-desc">
+      A curated showcase of warehouse systems built to speed up quality control, parcel sorting, productivity tracking, equipment management, and WMS lookups.
+    </p>
+
+    <div class="explore-btn-wrap">
+      <button type="button" class="explore-btn" id="exploreBtn" onclick="startExplore(event)">VIEW MY PORTFOLIO</button>
+    </div>
+  </div>
+
+  <!-- Center "Drag" Prompt -->
+  <div class="drag-prompt" id="dragPrompt">
+    <div class="drag-prompt-row">
+      <div class="drag-line"></div>
+      <div class="drag-word">Drag</div>
+      <div class="drag-line"></div>
+    </div>
+    <div class="drag-sub">To explore my portfolio</div>
+  </div>
+
+  <!-- Timeline UI -->
+  <div class="ui-top" id="uiTop">
+    <span>01</span>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span>11</span>
+  </div>
+
+  <div class="ui-bottom" id="uiBottom">
+    <div class="timeline-tag" id="timelineTag">PROJECT 01 / 11 • QC SPEED</div>
+    <div class="month-label" id="monthLabel">SBS QC Remarks</div>
+  </div>
+
+  <!-- Bottom-Left Audio + GLB Export Controls -->
+  <div class="bottom-left-controls">
+    <div class="audio-btn" id="audioBtn" title="Toggle Ambient Audio" onclick="toggleAmbientAudio()">▶</div>
+    <button type="button" class="export-glb-btn" id="exportGlbBtn" onclick="exportShopeeGLB()">EXPORT .GLB</button>
+  </div>
+
+  <div class="social-links">
+    <span>FB</span>
+    <span>TW</span>
+    <span>YT</span>
+  </div>
+
+  <div class="outro-panel" id="outroPanel">
+    <h2>Operational Systems</h2>
+    <p>11 warehouse systems focused on faster QC, RR and RTS sorting, equipment management, agent productivity, WMS lookups, and task monitoring.</p>
+    <div class="outro-actions">
+      <a href="#" onclick="resetTimeline(event)">Back to Project 01</a>
+      <a href="#" class="outro-guide-link" onclick="openIndexModal(event)">View All 11 Projects</a>
+    </div>
+  </div>
+
+  <!-- 1. PORTFOLIO INDEX MODAL (ALL 11 SYSTEMS) -->
+  <div class="editorial-modal-backdrop" id="indexModal" role="dialog" aria-modal="true" aria-labelledby="indexModalTitle" onclick="handleBackdropClick(event, 'index')">
+    <div class="guide-modal-panel" onclick="event.stopPropagation()">
+      <div class="guide-modal-header">
+        <div>
+          <div class="modal-eyebrow"><span class="accent-dot"></span>Portfolio Directory</div>
+          <h2 class="guide-modal-title" id="indexModalTitle">All 11 Operational Systems</h2>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeIndexModal()" aria-label="Close Index">&times;</button>
+      </div>
+      <div class="guide-modal-body editorial-scroll">
+        <p class="guide-lead">Select any project below to jump directly to it on the 3D spiral and inspect its operational details, sorting metrics, and workflow impact.</p>
+        <ol class="guide-list" id="portfolioIndexList"></ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. INTERACTIVE 3D CARD PROJECT DETAIL MODAL -->
+  <div class="editorial-modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailHeadline" onclick="handleBackdropClick(event, 'detail')">
+    <div class="detail-modal-panel" onclick="event.stopPropagation()">
+      <!-- Left Column: Editorial Preview Stage & Quick KPI Stats -->
+      <div class="detail-media-col">
+        <div class="detail-stage" id="detailStage">
+          <div class="detail-stage-tag" id="detailStageTag">01</div>
+          <div class="detail-stage-top">
+            <span class="detail-stage-pill" id="detailStagePill"><span class="accent-dot"></span>QC SPEED</span>
+            <span class="detail-stage-asset-ref" id="detailStageAssetRef" style="display: none;"></span>
+          </div>
+          <div class="detail-stage-kpi-wrap">
+            <div class="detail-stage-kpi-val" id="detailStageKpiVal">Fast QC</div>
+            <div class="detail-stage-kpi-sub" id="detailStageKpiSub">Operational Automation</div>
+          </div>
+          <div class="detail-stage-bars" id="detailStageBars"></div>
+        </div>
+
+        <div class="detail-stats-grid" id="detailStatsGrid"></div>
+      </div>
+
+      <!-- Right Column: Full Title, Description, Highlights, Wave Breakdown & Navigation -->
+      <div class="detail-info-col editorial-scroll">
+        <div class="detail-info-top">
+          <div class="detail-badge" id="detailBadge"><span class="accent-dot"></span>PROJECT 01 / 11 • QC SPEED</div>
+          <button type="button" class="modal-close-btn" onclick="closeDetailModal()" aria-label="Close Project Detail">&times;</button>
+        </div>
+
+        <h2 class="detail-headline" id="detailHeadline">SBS QC Remarks</h2>
+        <p class="detail-narrative" id="detailNarrative"></p>
+
+        <ul class="detail-highlights" id="detailHighlights"></ul>
+
+        <div class="detail-waves-wrap" id="detailWavesWrap" style="display: none;">
+          <div class="wave-tabs" id="detailWaveTabs"></div>
+          <div class="wave-header-row">
+            <div class="wave-title" id="detailWaveTitle"></div>
+            <div class="wave-total" id="detailWaveTotal"></div>
+          </div>
+          <table class="wave-table">
+            <tbody id="detailWaveBody"></tbody>
+          </table>
+        </div>
+
+        <div class="detail-footer-nav">
+          <div class="detail-nav-group">
+            <button type="button" class="editorial-pill-btn" onclick="navigateDetailProject(-1)">← Prev Project</button>
+            <button type="button" class="editorial-pill-btn" onclick="navigateDetailProject(1)">Next Project →</button>
+          </div>
+          <button type="button" class="editorial-pill-btn accent" onclick="transitionToIndexModal()">All 11 Projects</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
+
+  <script>
+    // 1. SCENE, CAMERA, RENDERER
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x41523f, 0.03);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0.2, 13.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    document.body.appendChild(renderer.domElement);
+
+    // 2. STUDIO LIGHTING FOR GLOSSY 3D SHOPEE ICON & GREEN ATMOSPHERE
+    const ambientLight = new THREE.AmbientLight(0xf4f3ef, 0.58);
+    scene.add(ambientLight);
+
+    const hemiLight = new THREE.HemisphereLight(0xfff9f2, 0x2d3b2b, 0.65);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.35);
+    keyLight.position.set(6, 10, 9);
+    scene.add(keyLight);
+
+    // Front-left specular fill light for glossy clearcoat & beveled edges
+    const frontLeftFill = new THREE.DirectionalLight(0xffffff, 0.78);
+    frontLeftFill.position.set(-7, 5, 8);
+    scene.add(frontLeftFill);
+
+    const rimLight = new THREE.DirectionalLight(0x9bb897, 0.82);
+    rimLight.position.set(-6, -4, -7);
+    scene.add(rimLight);
+
+    // 2B. PROCEDURAL 3D SHOPEE ICON GENERATOR
+    function createRoundedRectShape(width, height, radius) {
+      const shape = new THREE.Shape();
+      const x = -width / 2;
+      const y = -height / 2;
+      const r = Math.min(radius, width / 2, height / 2);
+
+      shape.moveTo(x + r, y);
+      shape.lineTo(x + width - r, y);
+      shape.quadraticCurveTo(x + width, y, x + width, y + r);
+      shape.lineTo(x + width, y + height - r);
+      shape.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+      shape.lineTo(x + r, y + height);
+      shape.quadraticCurveTo(x, y + height, x, y + height - r);
+      shape.lineTo(x, y + r);
+      shape.quadraticCurveTo(x, y, x + r, y);
+      return shape;
     }
-    document.open();
-    document.write(html);
-    document.close();
-  }catch(error){
-    const boot=document.getElementById('boot');
-    boot.innerHTML='<div><strong>Portfolio could not be loaded</strong>'+String(error.message||error)+'<small>Reload this page after checking your connection.</small></div>';
-  }
-})();
-</script>
+
+    function createRoundedRectPath(width, height, radius) {
+      const path = new THREE.Path();
+      const x = -width / 2;
+      const y = -height / 2;
+      const r = Math.min(radius, width / 2, height / 2);
+
+      path.moveTo(x + r, y);
+      path.lineTo(x + width - r, y);
+      path.quadraticCurveTo(x + width, y, x + width, y + r);
+      path.lineTo(x + width, y + height - r);
+      path.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+      path.lineTo(x + r, y + height);
+      path.quadraticCurveTo(x, y + height, x, y + height - r);
+      path.lineTo(x, y + r);
+      path.quadraticCurveTo(x, y, x + r, y);
+      return path;
+    }
+
+    // Crisp, non-self-intersecting S-curve ribbon shape with rounded end caps
+    function createShopeeSShape(halfThickness = 0.055) {
+      const curveTop = new THREE.CubicBezierCurve(
+        new THREE.Vector2(0.25, 0.34),
+        new THREE.Vector2(0.06, 0.50),
+        new THREE.Vector2(-0.30, 0.42),
+        new THREE.Vector2(-0.27, 0.18)
+      );
+      const curveMid = new THREE.CubicBezierCurve(
+        new THREE.Vector2(-0.27, 0.18),
+        new THREE.Vector2(-0.24, -0.02),
+        new THREE.Vector2(0.28, -0.02),
+        new THREE.Vector2(0.29, -0.22)
+      );
+      const curveBot = new THREE.CubicBezierCurve(
+        new THREE.Vector2(0.29, -0.22),
+        new THREE.Vector2(0.30, -0.46),
+        new THREE.Vector2(-0.08, -0.52),
+        new THREE.Vector2(-0.28, -0.35)
+      );
+
+      const spine = [
+        ...curveTop.getPoints(24),
+        ...curveMid.getPoints(24).slice(1),
+        ...curveBot.getPoints(24).slice(1)
+      ];
+
+      const leftPts = [];
+      const rightPts = [];
+
+      for (let i = 0; i < spine.length; i++) {
+        const prev = spine[Math.max(0, i - 1)];
+        const next = spine[Math.min(spine.length - 1, i + 1)];
+        const tangent = new THREE.Vector2().subVectors(next, prev).normalize();
+        const normal = new THREE.Vector2(-tangent.y, tangent.x);
+
+        leftPts.push(new THREE.Vector2().copy(spine[i]).addScaledVector(normal, halfThickness));
+        rightPts.push(new THREE.Vector2().copy(spine[i]).addScaledVector(normal, -halfThickness));
+      }
+
+      const shape = new THREE.Shape();
+      shape.moveTo(leftPts[0].x, leftPts[0].y);
+      for (let i = 1; i < leftPts.length; i++) {
+        shape.lineTo(leftPts[i].x, leftPts[i].y);
+      }
+
+      // Rounded end cap at bottom end of 'S'
+      const endCenter = spine[spine.length - 1];
+      const endLeft = leftPts[leftPts.length - 1];
+      const endRight = rightPts[rightPts.length - 1];
+      const endStartAngle = Math.atan2(endLeft.y - endCenter.y, endLeft.x - endCenter.x);
+      const endEndAngle = Math.atan2(endRight.y - endCenter.y, endRight.x - endCenter.x);
+      const endSteps = 8;
+      let dEnd = endEndAngle - endStartAngle;
+      if (dEnd > 0) dEnd -= Math.PI * 2;
+      for (let s = 1; s <= endSteps; s++) {
+        const a = endStartAngle + (dEnd * s) / endSteps;
+        shape.lineTo(endCenter.x + Math.cos(a) * halfThickness, endCenter.y + Math.sin(a) * halfThickness);
+      }
+
+      for (let i = rightPts.length - 2; i >= 0; i--) {
+        shape.lineTo(rightPts[i].x, rightPts[i].y);
+      }
+
+      // Rounded end cap at top end of 'S'
+      const startCenter = spine[0];
+      const startRight = rightPts[0];
+      const startLeft = leftPts[0];
+      const stStartAngle = Math.atan2(startRight.y - startCenter.y, startRight.x - startCenter.x);
+      const stEndAngle = Math.atan2(startLeft.y - startCenter.y, startLeft.x - startCenter.x);
+      let dSt = stEndAngle - stStartAngle;
+      if (dSt > 0) dSt -= Math.PI * 2;
+      for (let s = 1; s <= endSteps; s++) {
+        const a = stStartAngle + (dSt * s) / endSteps;
+        shape.lineTo(startCenter.x + Math.cos(a) * halfThickness, startCenter.y + Math.sin(a) * halfThickness);
+      }
+
+      shape.closePath();
+      return shape;
+    }
+
+    // Fallback 3D canvas-extruded 'Shopee' lettering if external JSON font fails
+    function createFallbackShopeeTextMesh() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 160;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, 512, 160);
+      ctx.fillStyle = '#f7f7f5';
+      ctx.font = '700 104px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Shopee', 256, 84);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+
+      const fallbackGroup = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({
+        map: tex,
+        transparent: true,
+        roughness: 0.32,
+        metalness: 0.02,
+        alphaTest: 0.15      });
+      for (let layer = 0; layer < 5; layer++) {
+        const plane = new THREE.Mesh(new THREE.PlaneGeometry(2.15, 0.67), mat);
+        plane.position.z = layer * 0.015;
+        fallbackGroup.add(plane);
+      }
+      fallbackGroup.position.set(0, -0.96, 0.64);
+      return fallbackGroup;
+    }
+
+    function createShopee3DIcon() {
+      const iconGroup = new THREE.Group();
+      iconGroup.name = 'Shopee3DIcon';
+
+      // Materials
+      const orangeBodyMat = new THREE.MeshPhysicalMaterial({
+        color: 0xee4d2d,
+        roughness: 0.22,
+        metalness: 0.04,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.14
+      });
+
+      const darkTrimMat = new THREE.MeshPhysicalMaterial({
+        color: 0x1b1b1c,
+        roughness: 0.28,
+        metalness: 0.25,
+        clearcoat: 0.65,
+        clearcoatRoughness: 0.2
+      });
+
+      const whiteBagMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf7f7f5,
+        roughness: 0.34,
+        metalness: 0.02,
+        clearcoat: 0.2
+      });
+
+      const orangeEmblemMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe64522,
+        roughness: 0.26,
+        metalness: 0.04,
+        clearcoat: 0.55
+      });
+
+      // 1. Outer Glossy Orange Rounded-Square 3D Body
+      const bodyDepth = 0.78;
+      const bodyShape = createRoundedRectShape(3.6, 3.6, 0.72);
+      const bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
+        depth: bodyDepth,
+        bevelEnabled: true,
+        bevelThickness: 0.24,
+        bevelSize: 0.22,
+        bevelSegments: 14,
+        curveSegments: 36
+      });
+      bodyGeo.translate(0, 0, -bodyDepth / 2);
+      const bodyMesh = new THREE.Mesh(bodyGeo, orangeBodyMat);
+      bodyMesh.name = 'OrangeRoundedBody';
+      iconGroup.add(bodyMesh);
+
+      // 2. Dark Charcoal Trim Border Frame (Front & Back for 360° polish)
+      const trimShape = createRoundedRectShape(3.22, 3.22, 0.56);
+      const trimHole = createRoundedRectPath(2.98, 2.98, 0.45);
+      trimShape.holes.push(trimHole);
+
+      const trimGeo = new THREE.ExtrudeGeometry(trimShape, {
+        depth: 0.08,
+        bevelEnabled: true,
+        bevelThickness: 0.045,
+        bevelSize: 0.035,
+        bevelSegments: 6,
+        curveSegments: 32
+      });
+
+      const frontTrim = new THREE.Mesh(trimGeo, darkTrimMat);
+      frontTrim.position.z = 0.60;
+      frontTrim.name = 'FrontDarkTrim';
+      iconGroup.add(frontTrim);
+
+      const backTrim = new THREE.Mesh(trimGeo, darkTrimMat);
+      backTrim.rotation.y = Math.PI;
+      backTrim.position.z = -0.60;
+      backTrim.name = 'BackDarkTrim';
+      iconGroup.add(backTrim);
+
+      // 3. 3D White Tapered Shopping Bag Body
+      const topW = 1.72;
+      const botW = 1.54;
+      const bagH = 1.46;
+      const botR = 0.16;
+      const topR = 0.05;
+
+      const bagShape = new THREE.Shape();
+      bagShape.moveTo(-topW / 2 + topR, bagH / 2);
+      bagShape.lineTo(topW / 2 - topR, bagH / 2);
+      bagShape.quadraticCurveTo(topW / 2, bagH / 2, topW / 2 - 0.01, bagH / 2 - topR);
+      bagShape.lineTo(botW / 2 + 0.01, -bagH / 2 + botR);
+      bagShape.quadraticCurveTo(botW / 2, -bagH / 2, botW / 2 - botR, -bagH / 2);
+      bagShape.lineTo(-botW / 2 + botR, -bagH / 2);
+      bagShape.quadraticCurveTo(-botW / 2, -bagH / 2, -botW / 2 - 0.01, -bagH / 2 + botR);
+      bagShape.lineTo(-topW / 2 + 0.01, bagH / 2 - topR);
+      bagShape.quadraticCurveTo(-topW / 2, bagH / 2, -topW / 2 + topR, bagH / 2);
+
+      const bagGeo = new THREE.ExtrudeGeometry(bagShape, {
+        depth: 0.14,
+        bevelEnabled: true,
+        bevelThickness: 0.045,
+        bevelSize: 0.045,
+        bevelSegments: 8,
+        curveSegments: 24
+      });
+      const bagMesh = new THREE.Mesh(bagGeo, whiteBagMat);
+      bagMesh.position.set(0, 0.32, 0.63);
+      bagMesh.name = 'WhiteShoppingBag';
+      iconGroup.add(bagMesh);
+
+      // 4. 3D White Arched Shopping Bag Handle
+      const handleGeo = new THREE.TorusGeometry(0.42, 0.072, 20, 48, Math.PI);
+      const handleMesh = new THREE.Mesh(handleGeo, whiteBagMat);
+      handleMesh.position.set(0, 1.02, 0.69);
+      handleMesh.name = 'ShoppingBagHandle';
+      iconGroup.add(handleMesh);
+
+      // 5. Crisp Orange 'S' Emblem on the Front of the Bag
+      const sShape = createShopeeSShape(0.056);
+      const sGeo = new THREE.ExtrudeGeometry(sShape, {
+        depth: 0.045,
+        bevelEnabled: true,
+        bevelThickness: 0.014,
+        bevelSize: 0.01,
+        bevelSegments: 4,
+        curveSegments: 24
+      });
+      const sMesh = new THREE.Mesh(sGeo, orangeEmblemMat);
+      sMesh.position.set(0, 0.28, 0.785);
+      sMesh.name = 'ShopeeSEmblem';
+      iconGroup.add(sMesh);
+
+      // 6. 3D White Beveled 'Shopee' Lettering
+      const fontLoader = new THREE.FontLoader();
+      fontLoader.load(
+        'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/fonts/helvetiker_bold.typeface.json',
+        (font) => {
+          const textGeo = new THREE.TextGeometry('Shopee', {
+            font: font,
+            size: 0.44,
+            height: 0.09,
+            curveSegments: 12,
+            bevelEnabled: true,
+            bevelThickness: 0.02,
+            bevelSize: 0.015,
+            bevelSegments: 4
+          });
+          textGeo.computeBoundingBox();
+          const textWidth = textGeo.boundingBox.max.x - textGeo.boundingBox.min.x;
+          const textHeight = textGeo.boundingBox.max.y - textGeo.boundingBox.min.y;
+          textGeo.translate(-textWidth / 2, -textHeight / 2, 0);
+
+          const textMesh = new THREE.Mesh(textGeo, whiteBagMat);
+          textMesh.position.set(0, -0.96, 0.64);
+          textMesh.name = 'Shopee3DText';
+          iconGroup.add(textMesh);
+        },
+        undefined,
+        () => {
+          // Clean fallback if font CDN is unreachable
+          const fallbackText = createFallbackShopeeTextMesh();
+          fallbackText.name = 'ShopeeFallbackText';
+          iconGroup.add(fallbackText);
+        }
+      );
+
+      // Scale nicely to fit centerpiece proportions
+      iconGroup.scale.setScalar(0.95);
+      return iconGroup;
+    }
+
+    const centerGroup = new THREE.Group();
+    centerGroup.name = 'CenterpieceGroup';
+    const shopeeIcon = createShopee3DIcon();
+    centerGroup.add(shopeeIcon);
+    centerGroup.rotation.y = -0.28;
+    scene.add(centerGroup);
+
+    // GLB EXPORT FUNCTION
+    function exportShopeeGLB() {
+      const btn = document.getElementById('exportGlbBtn');
+      if (typeof THREE.GLTFExporter === 'undefined') {
+        btn.textContent = 'EXPORTER UNAVAILABLE';
+        setTimeout(() => { btn.textContent = 'EXPORT .GLB'; }, 2200);
+        return;
+      }
+
+      btn.textContent = 'EXPORTING...';
+      try {
+        const exporter = new THREE.GLTFExporter();
+        exporter.parse(
+          centerGroup,
+          (result) => {
+            const blob = new Blob([result], { type: 'model/gltf-binary' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.style.display = 'none';
+            link.href = url;
+            link.download = 'shopee-3d-icon.glb';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            btn.textContent = 'EXPORTED .GLB';
+            setTimeout(() => { btn.textContent = 'EXPORT .GLB'; }, 2000);
+          },
+          { binary: true }
+        );
+      } catch (err) {
+        console.error('GLB Export Error:', err);
+        btn.textContent = 'EXPORT FAILED';
+        setTimeout(() => { btn.textContent = 'EXPORT .GLB'; }, 2200);
+      }
+    }
+
+    // 3. CUSTOM SHADERS
+    // Shared Vertex Shader para parehong kumukurba sa velocity ang card at floating text!
+    const sharedVertexShader = `
+      uniform float uVelocity;
+      uniform float uCurveAmount;
+      varying vec2 vUv;
+
+      void main() {
+        vUv = uv;
+        vec3 pos = position;
+
+        // Subtle cylindrical curve
+        float curve = cos((uv.x - 0.5) * 3.14159) * uCurveAmount;
+        pos.z += curve;
+
+        // Velocity-based jelly/flag wave habang dini-drag
+        float arch = sin(uv.y * 3.14159);
+        float wave = arch * uVelocity * 2.1;
+        float shear = (uv.x - 0.5) * (uv.y - 0.5) * uVelocity * 1.3;
+
+        pos.z += wave;
+        pos.y += shear;
+        pos.x += arch * uVelocity * 0.32;
+
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+      }
+    `;
+
+    // Card Photo Fragment Shader (Grayscale -> Vibrant Color)
+    const cardFragmentShader = `
+      uniform sampler2D uTexture;
+      uniform float uFocus;
+      uniform float uOpacity;
+      varying vec2 vUv;
+
+      void main() {
+        vec2 uv = gl_FrontFacing ? vUv : vec2(1.0 - vUv.x, vUv.y);
+        vec4 texColor = texture2D(uTexture, uv);
+
+        float gray = dot(texColor.rgb, vec3(0.299, 0.587, 0.114));
+        vec3 mutedGray = vec3(gray * 0.88);
+        if (!gl_FrontFacing) mutedGray *= 0.65;
+
+        vec3 finalColor = mix(mutedGray, texColor.rgb, uFocus);
+        float alpha = mix(0.42, 1.0, uFocus) * uOpacity;
+
+        gl_FragColor = vec4(finalColor, alpha);
+      }
+    `;
+
+    // Floating Text & Play Button Fragment Shader (Pure Crisp White, Focus-Synced)
+    const floatingOverlayShader = `
+      uniform sampler2D uTexture;
+      uniform float uFocus;
+      uniform float uOpacity;
+      varying vec2 vUv;
+
+      void main() {
+        vec4 texColor = texture2D(uTexture, vUv);
+        // Smooth fade-in lamang kapag malapit sa gitna (tulad sa video)
+        float focusAlpha = smoothstep(0.35, 0.92, uFocus);
+        gl_FragColor = vec4(texColor.rgb, texColor.a * focusAlpha * uOpacity);
+      }
+    `;
+
+    // 4. GENERATORS PARA SA PHOTO CARD, FLOATING OVERHANGING SERIF TEXT, AT PLAY BUTTON
+    function createPhotoCardTexture(index, numStr, tag, primaryColor, secondaryColor, previewImage) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 720; canvas.height = 440;
+      const ctx = canvas.getContext('2d');
+
+      // Rich editorial photographic background
+      const grad = ctx.createLinearGradient(0, 0, 720, 440);
+      grad.addColorStop(0, primaryColor);
+      grad.addColorStop(0.55, secondaryColor);
+      grad.addColorStop(1, '#1a201b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 720, 440);
+
+      // Subtle watermarked index number & category tag in background
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.font = '800 148px "Playfair Display", Georgia, serif';
+      ctx.fillText(numStr, 34, 146);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+      ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(tag, 42, 396);
+
+      // Subtle documentary framing light & shadow
+      const spot = ctx.createRadialGradient(490, 200, 30, 470, 220, 340);
+      spot.addColorStop(0, 'rgba(255, 248, 235, 0.22)');
+      spot.addColorStop(1, 'rgba(0, 0, 0, 0.45)');
+      ctx.fillStyle = spot;
+      ctx.fillRect(0, 0, 720, 440);
+
+      // Subtle geometric data / crate / scanner vector motifs on the right side
+      ctx.save();
+      ctx.strokeStyle = 'rgba(244, 243, 239, 0.18)';
+      ctx.fillStyle = 'rgba(244, 243, 239, 0.09)';
+      ctx.lineWidth = 2;
+
+      const motifType = index % 4;
+      if (motifType === 0) {
+        // Operations crate grid & bars
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            ctx.strokeRect(430 + c * 68, 110 + r * 68, 54, 54);
+          }
+        }
+        ctx.fillRect(430, 110, 54, 54);
+        ctx.fillRect(498, 178, 54, 54);
+        ctx.fillRect(566, 246, 54, 54);
+      } else if (motifType === 1) {
+        // Scanner reticle & barcode lines
+        ctx.strokeRect(430, 115, 210, 210);
+        for (let b = 0; b < 11; b++) {
+          const bw = (b % 3 === 0) ? 10 : 4;
+          ctx.fillRect(455 + b * 15, 165, bw, 110);
+        }
+        ctx.strokeStyle = 'rgba(238, 77, 45, 0.55)';
+        ctx.beginPath();
+        ctx.moveTo(415, 220);
+        ctx.lineTo(655, 220);
+        ctx.stroke();
+      } else if (motifType === 2) {
+        // Analytics / throughput bar chart motif
+        const heights = [65, 115, 85, 155, 130, 185];
+        heights.forEach((h, bi) => {
+          ctx.fillRect(425 + bi * 36, 330 - h, 24, h);
+          ctx.strokeRect(425 + bi * 36, 330 - h, 24, h);
+        });
+      } else {
+        // Concentric radar / lookup nodes
+        [45, 85, 125].forEach((rad) => {
+          ctx.beginPath();
+          ctx.arc(535, 220, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        ctx.beginPath();
+        ctx.moveTo(410, 220);
+        ctx.lineTo(660, 220);
+        ctx.moveTo(535, 95);
+        ctx.lineTo(535, 345);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Subtle dark vignette sa kaliwang gitna para mas lumutang ang white serif text
+      const leftShade = ctx.createLinearGradient(0, 0, 440, 0);
+      leftShade.addColorStop(0, 'rgba(15, 20, 16, 0.54)');
+      leftShade.addColorStop(1, 'rgba(15, 20, 16, 0.0)');
+      ctx.fillStyle = leftShade;
+      ctx.fillRect(0, 0, 440, 440);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+
+      // Load the real project screenshot into the same 3D card texture.
+      if (previewImage) {
+        const preview = new Image();
+        preview.onload = () => {
+          const scale = Math.max(canvas.width / preview.width, canvas.height / preview.height);
+          const width = preview.width * scale;
+          const height = preview.height * scale;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(preview, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+          const imageShade = ctx.createLinearGradient(0, 0, 720, 0);
+          imageShade.addColorStop(0, 'rgba(10, 17, 12, 0.28)');
+          imageShade.addColorStop(0.72, 'rgba(10, 17, 12, 0.02)');
+          imageShade.addColorStop(1, 'rgba(10, 17, 12, 0.12)');
+          ctx.fillStyle = imageShade;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          tex.needsUpdate = true;
+        };
+        preview.src = previewImage;
+      }
+      return tex;
+    }
+
+    // FLOATING OVERHANGING SERIF TEXT TEXTURE
+    function createFloatingTextTexture(lines) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 760; canvas.height = 420;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, 760, 420);
+
+      ctx.shadowColor = 'rgba(15, 22, 16, 0.42)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 4;
+
+      ctx.fillStyle = '#f5f5f2';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+
+      const isThreeLines = lines.length >= 3;
+      const fontSize = isThreeLines ? 46 : 62;
+      const lineHeight = isThreeLines ? 52 : 66;
+
+      ctx.font = `700 ${fontSize}px "Playfair Display", Georgia, serif`;
+
+      const totalHeight = (lines.length - 1) * lineHeight;
+      const startY = (canvas.height / 2) - (totalHeight / 2);
+
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, 24, startY + idx * lineHeight);
+      });
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    // FLOATING CIRCULAR PLAY BUTTON TEXTURE
+    function createPlayButtonTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 160; canvas.height = 160;
+      const ctx = canvas.getContext('2d');
+
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+      ctx.shadowBlur = 10;
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(80, 80, 42, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(73, 66);
+      ctx.lineTo(73, 94);
+      ctx.lineTo(95, 80);
+      ctx.closePath();
+      ctx.fill();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      return tex;
+    }
+
+    // 5. DATA & INITIALIZATION — ALL 11 PORTFOLIO PROJECTS
+    const projects = [
+      {
+        num: '01', shortTitle: 'SBS QC Remarks', fullTitle: 'SBS QC REMARKS',
+        lines: ['SBS QC', 'Remarks'], tag: 'QC SPEED', c1: '#44584c', c2: '#6b8274',
+        kpiVal: 'Fast QC', kpiSub: 'Quality Control Remarks Workflow', bars: [58, 76, 92, 84, 96, 88],
+        summary: 'A focused quality-control remarks tool built to make QC checks faster and keep the review workflow efficient.',
+        highlights: ['Makes QC faster', 'Purpose-built for the QC remarks workflow'],
+        stats: [
+          { v: 'QC Speed', l: 'Primary Focus' }, { v: 'QC Remarks', l: 'Core Workflow' },
+          { v: 'Faster Checks', l: 'Operational Goal' }, { v: 'Quality Control', l: 'Use Case' }
+        ]
+      },
+      {
+        num: '02', shortTitle: 'RR Scanning × Monitoring', fullTitle: 'RR SCANNING × MONITORING',
+        lines: ['RR Scanning', '× Monitoring'], tag: 'SORT & MONITOR', c1: '#355464', c2: '#1f3644',
+        kpiVal: 'RR Workflow', kpiSub: 'Scanning, Sorting & Own Monitoring', bars: [64, 82, 74, 95, 89, 98],
+        summary: 'Combines RR parcel scanning and sorting with its own monitoring workspace, helping the team process return parcels faster while keeping the operation visible.',
+        highlights: ['Makes RR scanning and sorting faster', 'Includes a dedicated monitoring view for the RR workflow'],
+        stats: [
+          { v: 'RR Scanning', l: 'Core Workflow' }, { v: 'RR Sorting', l: 'Operational Task' },
+          { v: 'Built-In', l: 'Own Monitoring' }, { v: 'One Workspace', l: 'Combined Workflow' }
+        ]
+      },
+      {
+        num: '03', shortTitle: 'Equipment Management', fullTitle: 'EQUIPMENT MANAGEMENT',
+        lines: ['Equipment', 'Management'], tag: 'ASSET CONTROL', c1: '#654f34', c2: '#3d2e1d',
+        kpiVal: 'Equipment', kpiSub: 'Monitoring & Management', bars: [70, 68, 84, 78, 90, 86],
+        summary: 'A dedicated warehouse tool for monitoring and managing operational equipment.',
+        highlights: ['Equipment monitoring', 'Centralized equipment management'],
+        stats: [
+          { v: 'Equipment', l: 'Managed Assets' }, { v: 'Monitoring', l: 'Primary Function' },
+          { v: 'Management', l: 'Primary Function' }, { v: 'Warehouse', l: 'Operations' }
+        ]
+      },
+      {
+        num: '04', shortTitle: 'PROD Management', fullTitle: 'PROD MANAGEMENT',
+        lines: ['PROD', 'Management'], tag: 'AGENT PRODUCTIVITY', c1: '#3e4866', c2: '#23293d',
+        kpiVal: 'Agent Ops', kpiSub: 'Managing Agent Productivity', bars: [55, 72, 86, 80, 94, 91],
+        summary: 'A productivity management system for monitoring and managing agent output and production performance.',
+        highlights: ['Manages agent productivity', 'Provides a clearer view of production performance'],
+        stats: [
+          { v: 'Agent Output', l: 'Productivity Focus' }, { v: 'PROD', l: 'Management Panel' },
+          { v: 'Production', l: 'Performance View' }, { v: 'Warehouse', l: 'Operations' }
+        ]
+      },
+      {
+        num: '05', shortTitle: 'File Merger', fullTitle: 'FILE MERGER',
+        lines: ['File', 'Merger'], tag: 'FILE UTILITY', c1: '#2d5b50', c2: '#1a362f',
+        kpiVal: 'No Excel', kpiSub: 'Easy-to-Use File Merging', bars: [60, 88, 94, 76, 98, 92],
+        summary: 'An easy-to-use file-merging tool for situations where Microsoft Excel is not available. It is designed to make file merging simpler than a typical spreadsheet workflow.',
+        highlights: ['Can be used when Microsoft Excel is unavailable', 'A simpler, purpose-built workflow for combining files', 'Designed to be easy to use'],
+        stats: [
+          { v: 'No Excel', l: 'Not Required' }, { v: 'File Merge', l: 'Core Function' },
+          { v: 'Easy to Use', l: 'Workflow Focus' }, { v: 'Standalone', l: 'Browser Tool' }
+        ]
+      },
+      {
+        num: '06', shortTitle: 'Done QC × Dispute & N/A', fullTitle: 'DONE QC × DISPUTE SORTING × SORTING OF N/A PARCEL',
+        lines: ['Done QC ×', 'Dispute & N/A', 'Parcel Sorting'], tag: '20,671 PARCELS',
+        c1: '#7d3a2c', c2: '#462018', kpiVal: '20,671', kpiSub: 'Parcels Sorted • 585 Crates Transferred',
+        bars: [78, 92, 88, 96, 90, 100],
+        summary: 'A rush-built sorting utility used for Done QC, Dispute, and N/A parcels from August 18 to September 15. The build prioritized sorting speed and fewer errors over visual polish.',
+        highlights: ['Operation period: August 18 – September 15', '20,671 parcels sorted', '585 crates transferred for pullout', 'Rush-built: operational speed was prioritized over visual design'],
+        stats: [
+          { v: '20,671', l: 'Parcels Sorted' }, { v: '585 Crates', l: 'Pullout Transfer' },
+          { v: 'Aug 18–Sep 15', l: 'Operation Period' }, { v: 'Rush Build', l: 'Speed & Fewer Errors' }
+        ],
+        waves: [
+          { label: 'Operation Summary', title: 'August 18 – September 15', total: '20,671 Parcels', rows: [
+            { name: 'Total Parcels Sorted', val: '20,671 parcels' },
+            { name: 'Pullout Crates Transferred', val: '585 crates' },
+            { name: 'Operation Period', val: 'August 18 – September 15' },
+            { name: 'Sorting Scope', val: 'Done QC / Dispute / N/A Parcel' },
+            { name: 'Build Note', val: 'Rush-built; focused on speed and fewer errors' }
+          ] }
+        ]
+      },
+      {
+        num: '07', shortTitle: 'RTS Sorting', fullTitle: 'RTS SORTING',
+        lines: ['RTS', 'Sorting', '200K Records'], tag: '5,063 PARCELS',
+        c1: '#2d4d68', c2: '#182b3b', kpiVal: '200K', kpiSub: 'Record Capacity • 5,063 Parcels / 70 Crates',
+        bars: [72, 62, 80, 94, 88, 98],
+        summary: 'A fast RTS sorting workflow used from August 5 to August 15. Operations paused after August 6 and resumed on August 13. The tool can handle 200,000 records.',
+        highlights: ['Sorting period: August 5 – August 15', 'Paused after August 6; resumed August 13', '5,063 parcels sorted across 70 crates', 'Can handle 200,000 records'],
+        stats: [
+          { v: '5,063', l: 'Parcels Sorted' }, { v: '70 Crates', l: 'Total Crates' },
+          { v: '200,000', l: 'Record Capacity' }, { v: 'Aug 5–15', l: 'Operation Period' }
+        ],
+        waves: [
+          { label: 'RTS Run Details', title: 'August 5 – August 15', total: '5,063 Parcels', rows: [
+            { name: 'Total RTS Parcels Sorted', val: '5,063 parcels' },
+            { name: 'Total RTS Crates', val: '70 crates' },
+            { name: 'Operation Period', val: 'August 5 – August 15' },
+            { name: 'Pause / Resume', val: 'Paused after August 6 • Resumed August 13' },
+            { name: 'Dataset Capacity', val: '200,000 records' }
+          ] }
+        ]
+      },
+      {
+        num: '08', shortTitle: 'Centralized Disposition', fullTitle: 'CENTRALIZED DISPOSITION APPCOM × LOSS SORTING',
+        lines: ['Centralized', 'Disposition', 'APPCOM × LOSS'], tag: '30,167 PARCELS',
+        c1: '#75333f', c2: '#421b22', kpiVal: '30,167', kpiSub: 'Parcels Processed Across 3 Sorting Runs',
+        bars: [100, 74, 88, 62, 95, 52],
+        summary: 'A centralized disposition sorting workflow covering APPCOM, LOSS, RTS, No Data, ETC recovered parcels, and detailed Damage and Good classifications across three sorting runs.',
+        highlights: [
+          '1st sorting · July 2 – July 13 · 17,361 parcels · 546 crates',
+          '2nd sorting · August 18 – September 10 · 8,985 parcels · 254 crates',
+          '3rd sorting · December 2 – December 9 · 3,821 parcels',
+          'Combined total across all three runs: 30,167 parcels'
+        ],
+        stats: [
+          { v: '30,167', l: 'Combined Parcels' }, { v: '3 Runs', l: 'Sorting Periods' },
+          { v: '546 Crates', l: '1st Sorting' }, { v: '254 Crates', l: '2nd Sorting' }
+        ],
+        waves: [
+          { label: '1st Sorting', title: 'July 2 – July 13', total: '17,361 Parcels', rows: [
+            { name: 'Total Parcels', val: '17,361 parcels' },
+            { name: 'APPCOM', val: '220 crates' },
+            { name: 'LOSS', val: '178 crates' },
+            { name: 'RTS', val: '10 crates' },
+            { name: 'No Data', val: '131 crates' },
+            { name: 'ETC Recovered Parcel', val: '7 crates' },
+            { name: 'Total Crates', val: '546 crates' }
+          ] },
+          { label: '2nd Sorting', title: 'August 18 – September 10', total: '8,985 Parcels', rows: [
+            { name: 'Total Parcels', val: '8,985 parcels' },
+            { name: 'Damage Approved Compensation', val: '109 crates' },
+            { name: 'Damage For Investigation', val: '15 crates' },
+            { name: 'Damage Loss', val: '30 crates' },
+            { name: 'Damage OSN Not Filed', val: '6 crates' },
+            { name: 'Good Approved Compensation', val: '57 crates' },
+            { name: 'Good For Investigation', val: '9 crates' },
+            { name: 'Good Loss', val: '27 crates' },
+            { name: 'Good OSN Not Filed', val: '1 crate' },
+            { name: 'Total Crates', val: '254 crates' }
+          ] },
+          { label: '3rd Sorting', title: 'December 2 – December 9', total: '3,821 Parcels', rows: [
+            { name: 'Total Parcels', val: '3,821 parcels' },
+            { name: 'Operation Period', val: 'December 2 – December 9' },
+            { name: 'Combined Three-Run Total', val: '30,167 parcels' }
+          ] }
+        ]
+      },
+      {
+        num: '09', shortTitle: 'SKU Finder', fullTitle: 'SKU FINDER',
+        lines: ['SKU', 'Finder', 'WMS Lookup'], tag: 'WMS SEARCH',
+        c1: '#3f5e3d', c2: '#233622', kpiVal: 'SKU + Item', kpiSub: 'SKU & Item Description Lookup in WMS',
+        bars: [66, 84, 78, 92, 86, 94],
+        summary: 'A WMS lookup tool for finding SKU codes and their corresponding item descriptions.',
+        highlights: ['Finds SKU information in WMS', 'Finds the corresponding item description'],
+        stats: [
+          { v: 'WMS', l: 'Data Source' }, { v: 'SKU', l: 'Product Code' },
+          { v: 'Item Description', l: 'Matched Information' }, { v: 'Lookup', l: 'Primary Function' }
+        ]
+      },
+      {
+        num: '10', shortTitle: 'CR Tasking & Activity Monitoring', fullTitle: 'CR TASKING & ACTIVITY MONITORING',
+        lines: ['CR Tasking &', 'Activity', 'Monitoring'], tag: 'TASK MONITORING',
+        c1: '#4d3e61', c2: '#2b2236', kpiVal: 'CR Tasks', kpiSub: 'Task Monitoring',
+        bars: [62, 74, 88, 82, 90, 95],
+        summary: 'A task-monitoring tool for Customer Returns operations.',
+        highlights: ['Provides a dedicated view for CR task monitoring'],
+        stats: [
+          { v: 'CR Tasks', l: 'Monitoring Scope' }, { v: 'Activity', l: 'Work Tracking' },
+          { v: 'Customer Returns', l: 'Operations Area' }, { v: 'Task Monitoring', l: 'Primary Function' }
+        ]
+      },
+      {
+        num: '11', shortTitle: 'RTN – OSN Finder', fullTitle: 'RTN – OSN FINDER',
+        lines: ['RTN – OSN', 'Finder'], tag: 'PARCEL LOOKUP',
+        c1: '#78442c', c2: '#422416', kpiVal: 'OSN Finder', kpiSub: 'Erased / Unreadable / Unscannable Parcels',
+        bars: [68, 80, 74, 90, 96, 88],
+        summary: 'A parcel lookup tool for finding OSNs linked to return parcels with erased, unreadable, or unscannable labels.',
+        highlights: ['Finds OSNs for erased parcel labels', 'Finds OSNs for unreadable or unscannable parcels'],
+        stats: [
+          { v: 'RTN / OSN', l: 'Lookup Reference' }, { v: 'Erased', l: 'Label Condition' },
+          { v: 'Unreadable', l: 'Label Condition' }, { v: 'Unscannable', l: 'Parcel Condition' }
+        ]
+      }
+    ];
+
+    const previewImages = [
+      'assets/previews/sbs-qc.webp',
+      'assets/previews/rr-scanning.webp',
+      'assets/previews/equipment-management.webp',
+      'assets/previews/prod-management.webp',
+      'assets/previews/file-merger.webp',
+      'assets/previews/done-qc-dispute.webp',
+      'assets/previews/rts-sorting.webp',
+      'assets/previews/centralized-disposition.webp',
+      'assets/previews/sku-finder.webp',
+      'assets/previews/cr-tasking-monitoring.webp',
+      'assets/previews/rtn-osn-finder.webp'
+    ];
+
+    const cardGroups = [];
+    const radius = 5.1;
+    const angleStep = (Math.PI * 2) / 4.2;
+    const heightStep = 1.15;
+
+    function buildCards() {
+      const playTex = createPlayButtonTexture();
+
+      projects.forEach((item, i) => {
+        const group = new THREE.Group();
+
+        // Layer 1: Main Image Card Plane
+        const cardGeo = new THREE.PlaneGeometry(3.45, 2.08, 32, 32);
+        const cardMat = new THREE.ShaderMaterial({
+          vertexShader: sharedVertexShader,
+          fragmentShader: cardFragmentShader,
+          transparent: true,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          uniforms: {
+            uTexture: { value: createPhotoCardTexture(i, item.num, item.tag, item.c1, item.c2, previewImages[i]) },
+            uVelocity: { value: 0 },
+            uCurveAmount: { value: 0.16 },
+            uFocus: { value: 0 },
+            uOpacity: { value: 0 }
+          }
+        });
+        const cardMesh = new THREE.Mesh(cardGeo, cardMat);
+        group.add(cardMesh);
+
+        // Layer 2: Floating Overhanging Serif Text Plane
+        const textGeo = new THREE.PlaneGeometry(3.1, 1.72, 24, 24);
+        const textMat = new THREE.ShaderMaterial({
+          vertexShader: sharedVertexShader,
+          fragmentShader: floatingOverlayShader,
+          transparent: true,
+          side: THREE.FrontSide,
+          depthWrite: false,
+          uniforms: {
+            uTexture: { value: createFloatingTextTexture(item.lines) },
+            uVelocity: { value: 0 },
+            uCurveAmount: { value: 0.12 },
+            uFocus: { value: 0 },
+            uOpacity: { value: 0 }
+          }
+        });
+        const textMesh = new THREE.Mesh(textGeo, textMat);
+        textMesh.position.set(-0.68, -0.02, 0.28);
+        group.add(textMesh);
+
+        // Layer 3: Floating Center Play Button
+        const playGeo = new THREE.PlaneGeometry(0.68, 0.68);
+        const playMat = new THREE.ShaderMaterial({
+          vertexShader: sharedVertexShader,
+          fragmentShader: floatingOverlayShader,
+          transparent: true,
+          side: THREE.FrontSide,
+          depthWrite: false,
+          uniforms: {
+            uTexture: { value: playTex },
+            uVelocity: { value: 0 },
+            uCurveAmount: { value: 0.0 },
+            uFocus: { value: 0 },
+            uOpacity: { value: 0 }
+          }
+        });
+        const playMesh = new THREE.Mesh(playGeo, playMat);
+        playMesh.position.set(0.0, 0.0, 0.22);
+        group.add(playMesh);
+
+        scene.add(group);
+        cardGroups.push({
+          group,
+          cardMesh,
+          textMesh,
+          playMesh,
+          index: i,
+          data: item
+        });
+      });
+    }
+
+    document.fonts.ready.then(() => {
+      buildCards();
+    });
+
+    // 6. STATE MACHINE: INTRO/LOGIN -> EXPLORE TRANSITION
+    let hasExplored = false;
+    let isDragging = false;
+    let startX = 0, startY = 0;
+    let targetProgress = -3.5;
+    let currentProgress = -3.5;
+    let velocity = 0;
+    let cardsEntranceOpacity = 0;
+
+    // Modal & Raycaster State
+    let isModalOpen = false;
+    let activeProjectIndex = 0;
+    let pointerDownX = 0, pointerDownY = 0;
+    let pointerMovedDist = 0;
+
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+
+    const maxProgress = projects.length;
+
+    function startExplore(e) {
+      if (e) e.preventDefault();
+      if (hasExplored) return;
+      hasExplored = true;
+      document.body.classList.add('explore-active');
+
+      document.getElementById('introOverlay').classList.add('hidden');
+      document.getElementById('heroBgTitle').classList.add('hidden');
+
+      const dragPrompt = document.getElementById('dragPrompt');
+      dragPrompt.classList.add('visible');
+
+      setTimeout(() => {
+        dragPrompt.classList.remove('visible');
+        document.getElementById('uiTop').classList.add('visible');
+        document.getElementById('uiBottom').classList.add('visible');
+        targetProgress = 0;
+      }, 1100);
+    }
+
+    function resetTimeline(e) {
+      if (e) e.preventDefault();
+      targetProgress = 0;
+    }
+
+    function getIntersectedCard(clientX, clientY) {
+      if (!hasExplored || isModalOpen || cardGroups.length === 0) return null;
+      pointerNDC.x = (clientX / window.innerWidth) * 2 - 1;
+      pointerNDC.y = -(clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointerNDC, camera);
+
+      const frontMeshes = [];
+      cardGroups.forEach((item) => {
+        if (item.group.position.z > 1.2) {
+          item.cardMesh.userData.cardRef = item;
+          item.playMesh.userData.cardRef = item;
+          item.textMesh.userData.cardRef = item;
+          frontMeshes.push(item.cardMesh, item.playMesh, item.textMesh);
+        }
+      });
+
+      const hits = raycaster.intersectObjects(frontMeshes, false);
+      if (hits.length > 0 && hits[0].object.userData.cardRef) {
+        return hits[0].object.userData.cardRef;
+      }
+      return null;
+    }
+
+    window.addEventListener('pointerdown', (e) => {
+      if (!hasExplored || isModalOpen) return;
+      if (e.target.closest('button, a, .bottom-left-controls, .social-links, .outro-panel, .editorial-modal-backdrop')) return;
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      pointerDownX = e.clientX;
+      pointerDownY = e.clientY;
+      pointerMovedDist = 0;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!hasExplored || isModalOpen) return;
+      if (isDragging) {
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        pointerMovedDist = Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY);
+
+        const delta = (-dx * 0.0035) + (-dy * 0.0045);
+        targetProgress += delta;
+        targetProgress = Math.max(0, Math.min(maxProgress, targetProgress));
+
+        startX = e.clientX;
+        startY = e.clientY;
+      } else {
+        const hovered = getIntersectedCard(e.clientX, e.clientY);
+        document.body.classList.toggle('card-hover', Boolean(hovered));
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!hasExplored || !isDragging) return;
+      isDragging = false;
+
+      // Distinguish clean click (< 6px movement) from drag
+      if (pointerMovedDist < 6 && !isModalOpen) {
+        const clickedCard = getIntersectedCard(e.clientX, e.clientY);
+        if (clickedCard) {
+          openDetailModal(clickedCard.index);
+          return;
+        }
+      }
+
+      if (targetProgress < maxProgress - 0.4) {
+        targetProgress = Math.round(targetProgress);
+      } else {
+        targetProgress = maxProgress;
+      }
+    });
+
+    window.addEventListener('wheel', (e) => {
+      if (!hasExplored || isModalOpen) return;
+      targetProgress += e.deltaY * 0.0018;
+      targetProgress = Math.max(0, Math.min(maxProgress, targetProgress));
+    });
+
+    // 6B. PORTFOLIO INDEX MODAL & PROJECT DETAIL MODAL LOGIC
+    function buildPortfolioIndex() {
+      const listEl = document.getElementById('portfolioIndexList');
+      listEl.innerHTML = projects.map((proj, idx) => `
+        <li class="guide-item" onclick="jumpToProject(${idx})">
+          <span class="guide-num">${proj.num}</span>
+          <div>
+            <h4>${proj.fullTitle}</h4>
+            <p>${proj.summary}</p>
+          </div>
+          <span class="guide-item-tag">${proj.tag}</span>
+        </li>
+      `).join('');
+    }
+    buildPortfolioIndex();
+
+    function jumpToProject(idx) {
+      closeIndexModal();
+      if (!hasExplored) {
+        hasExplored = true;
+        document.body.classList.add('explore-active');
+        document.getElementById('introOverlay').classList.add('hidden');
+        document.getElementById('heroBgTitle').classList.add('hidden');
+        document.getElementById('uiTop').classList.add('visible');
+        document.getElementById('uiBottom').classList.add('visible');
+      }
+      targetProgress = idx;
+      openDetailModal(idx);
+    }
+
+    function renderWaveTab(proj, waveIdx) {
+      const wave = proj.waves[waveIdx];
+      document.getElementById('detailWaveTitle').textContent = wave.title;
+      document.getElementById('detailWaveTotal').textContent = wave.total;
+      document.getElementById('detailWaveBody').innerHTML = wave.rows.map((r) => `
+        <tr>
+          <td>${r.name}</td>
+          <td>${r.val}</td>
+        </tr>
+      `).join('');
+
+      const tabBtns = document.querySelectorAll('#detailWaveTabs .wave-tab-btn');
+      tabBtns.forEach((btn, idx) => btn.classList.toggle('active', idx === waveIdx));
+    }
+
+    function renderDetailModal(index) {
+      activeProjectIndex = (index + projects.length) % projects.length;
+      const item = projects[activeProjectIndex];
+
+      const stage = document.getElementById('detailStage');
+      stage.style.background = `radial-gradient(circle at 75% 30%, ${item.c2} 0%, ${item.c1} 52%, #182017 100%)`;
+      document.getElementById('detailStageTag').textContent = item.num;
+      document.getElementById('detailStagePill').innerHTML = `<span class="accent-dot"></span>${item.tag}`;
+
+      const assetRefEl = document.getElementById('detailStageAssetRef');
+      if (item.previewRef) {
+        assetRefEl.style.display = 'inline-block';
+        assetRefEl.textContent = item.previewRef.split('/').pop();
+        assetRefEl.title = item.previewRef;
+      } else {
+        assetRefEl.style.display = 'none';
+        assetRefEl.textContent = '';
+      }
+
+      document.getElementById('detailStageKpiVal').textContent = item.kpiVal;
+      document.getElementById('detailStageKpiSub').textContent = item.kpiSub;
+
+      document.getElementById('detailStageBars').innerHTML = item.bars.map((h) => `
+        <div class="detail-stage-bar" style="height: ${Math.max(20, Math.round(h * 0.28))}px;"></div>
+      `).join('');
+
+      document.getElementById('detailBadge').innerHTML = `<span class="accent-dot"></span>PROJECT ${item.num} / 11 • ${item.tag}`;
+      document.getElementById('detailHeadline').textContent = item.fullTitle;
+      document.getElementById('detailNarrative').textContent = item.summary;
+
+      document.getElementById('detailHighlights').innerHTML = item.highlights.map((hl) => `<li>${hl}</li>`).join('');
+
+      document.getElementById('detailStatsGrid').innerHTML = item.stats.map((st) => `
+        <div class="detail-stat-box">
+          <div class="detail-stat-val">${st.v}</div>
+          <div class="detail-stat-lbl">${st.l}</div>
+        </div>
+      `).join('');
+
+      const wavesWrap = document.getElementById('detailWavesWrap');
+      if (item.waves && item.waves.length > 0) {
+        wavesWrap.style.display = 'block';
+        const tabsEl = document.getElementById('detailWaveTabs');
+        tabsEl.innerHTML = item.waves.map((w, wIdx) => `
+          <button type="button" class="wave-tab-btn ${wIdx === 0 ? 'active' : ''}" onclick="renderWaveTab(projects[${activeProjectIndex}], ${wIdx})">${w.label}</button>
+        `).join('');
+        renderWaveTab(item, 0);
+      } else {
+        wavesWrap.style.display = 'none';
+      }
+    }
+
+    function openDetailModal(index) {
+      renderDetailModal(index);
+      isModalOpen = true;
+      document.body.classList.remove('card-hover');
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.remove('open');
+      if (!document.getElementById('indexModal').classList.contains('open')) {
+        isModalOpen = false;
+      }
+    }
+
+    function navigateDetailProject(dir) {
+      const nextIdx = (activeProjectIndex + dir + projects.length) % projects.length;
+      renderDetailModal(nextIdx);
+      if (hasExplored) targetProgress = nextIdx;
+    }
+
+    function openIndexModal(e) {
+      if (e) e.preventDefault();
+      isModalOpen = true;
+      document.body.classList.remove('card-hover');
+      document.getElementById('indexModal').classList.add('open');
+    }
+
+    function closeIndexModal() {
+      document.getElementById('indexModal').classList.remove('open');
+      if (!document.getElementById('detailModal').classList.contains('open')) {
+        isModalOpen = false;
+      }
+    }
+
+    function transitionToIndexModal() {      closeDetailModal();
+      openIndexModal();
+    }
+
+    function handleBackdropClick(e, type) {
+      if (e.target !== e.currentTarget) return;
+      if (type === 'index') closeIndexModal();
+      if (type === 'detail') closeDetailModal();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('detailModal').classList.contains('open')) closeDetailModal();
+        if (document.getElementById('indexModal').classList.contains('open')) closeIndexModal();
+        return;
+      }
+
+      if (document.getElementById('detailModal').classList.contains('open')) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          navigateDetailProject(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          navigateDetailProject(1);
+        }
+        return;
+      }
+
+      if (hasExplored && !document.getElementById('indexModal').classList.contains('open')) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          targetProgress = Math.max(0, Math.round(targetProgress) - 1);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          targetProgress = Math.min(maxProgress - 1, Math.round(targetProgress) + 1);
+        } else if (e.key === 'Enter') {
+          const activeIdx = Math.min(projects.length - 1, Math.max(0, Math.round(currentProgress)));
+          openDetailModal(activeIdx);
+        }
+      }
+    });
+
+    // 6C. SUBTLE AMBIENT WEB AUDIO API HARMONIC DRONE / PAD TOGGLE
+    let audioCtx = null;
+    let ambientMasterGain = null;
+    let ambientOscillators = [];
+    let isAmbientPlaying = false;
+
+    function toggleAmbientAudio() {
+      const btn = document.getElementById('audioBtn');
+      try {
+        if (!isAmbientPlaying) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          ambientMasterGain = audioCtx.createGain();
+          ambientMasterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          ambientMasterGain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 1.4);
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(420, audioCtx.currentTime);
+
+          ambientMasterGain.connect(filter);
+          filter.connect(audioCtx.destination);
+
+          // Warm editorial harmonic chord (D2, A2, F#3, A3)
+          const freqs = [73.42, 110.0, 185.0, 220.0];
+          ambientOscillators = freqs.map((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            const oscGain = audioCtx.createGain();
+            oscGain.gain.setValueAtTime(idx < 2 ? 0.35 : 0.14, audioCtx.currentTime);
+            osc.connect(oscGain);
+            oscGain.connect(ambientMasterGain);
+            osc.start();
+            return osc;
+          });
+
+          isAmbientPlaying = true;
+          btn.textContent = '❚❚';
+          btn.classList.add('active');
+        } else {
+          if (ambientMasterGain && audioCtx) {
+            ambientMasterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            ambientMasterGain.gain.setValueAtTime(Math.max(0.0001, ambientMasterGain.gain.value), audioCtx.currentTime);
+            ambientMasterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+          }
+          const oldOscs = ambientOscillators;
+          ambientOscillators = [];
+          setTimeout(() => {
+            oldOscs.forEach((osc) => {
+              try { osc.stop(); osc.disconnect(); } catch (_) {}
+            });
+          }, 550);
+
+          isAmbientPlaying = false;
+          btn.textContent = '▶';
+          btn.classList.remove('active');
+        }
+      } catch (err) {
+        console.error('Ambient Audio Error:', err);
+      }
+    }
+
+    // 7. ANIMATION LOOP
+    const timelineTag = document.getElementById('timelineTag');
+    const monthLabel = document.getElementById('monthLabel');
+    const progressFill = document.getElementById('progressFill');
+    const outroPanel = document.getElementById('outroPanel');
+    const uiBottom = document.getElementById('uiBottom');
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const now = Date.now() * 0.001;
+      const prevProgress = currentProgress;
+      currentProgress += (targetProgress - currentProgress) * 0.065;
+      velocity = currentProgress - prevProgress;
+
+      if (hasExplored) {
+        cardsEntranceOpacity += (1 - cardsEntranceOpacity) * 0.04;
+      }
+
+      const clampedIdx = Math.min(projects.length - 1, Math.max(0, Math.round(currentProgress)));
+      const activeProj = projects[clampedIdx];
+      timelineTag.textContent = `PROJECT ${activeProj.num} / 11 • ${activeProj.tag}`;
+      monthLabel.textContent = activeProj.shortTitle;
+      const barPct = Math.max(0, Math.min(100, (currentProgress / (projects.length - 1)) * 100));
+      progressFill.style.width = `${barPct}%`;
+
+      const outroFactor = Math.max(0, currentProgress - (projects.length - 1));
+      if (hasExplored && outroFactor > 0.45) {
+        outroPanel.classList.add('visible');
+        uiBottom.style.opacity = Math.max(0, 1 - outroFactor * 1.6);
+      } else if (hasExplored) {
+        outroPanel.classList.remove('visible');
+        uiBottom.style.opacity = 1;
+      }
+
+      // Smooth 3/4 showcase rotation + subtle floating bob on intro, continuous orbit rotation on explore
+      if (hasExplored) {
+        centerGroup.rotation.y = -0.28 + currentProgress * 0.55;
+        centerGroup.rotation.x = THREE.MathUtils.lerp(centerGroup.rotation.x, 0, 0.06);
+        centerGroup.position.y = THREE.MathUtils.lerp(centerGroup.position.y, 0.05, 0.06);
+      } else {
+        centerGroup.rotation.y = -0.28 + Math.sin(now * 0.9) * 0.14;
+        centerGroup.rotation.x = Math.sin(now * 0.65) * 0.04;
+        centerGroup.position.y = Math.sin(now * 1.4) * 0.09;
+      }
+      centerGroup.position.x = THREE.MathUtils.lerp(0, -2.2, outroFactor);
+
+      cardGroups.forEach((item) => {
+        const diff = item.index - currentProgress;
+        const angle = diff * angleStep;
+
+        item.group.position.x = Math.sin(angle) * radius;
+        item.group.position.z = Math.cos(angle) * radius;
+        item.group.position.y = diff * heightStep;
+        item.group.rotation.y = angle;
+
+        const normalizedZ = (item.group.position.z + radius) / (radius * 2);
+        const focus = Math.pow(Math.max(0, normalizedZ), 4.0);
+
+        const scale = THREE.MathUtils.lerp(0.88, 1.06, focus);
+        item.group.scale.set(scale, scale, 1);
+
+        const baseOrder = Math.round(normalizedZ * 100);
+        item.cardMesh.renderOrder = baseOrder;
+        item.playMesh.renderOrder = baseOrder + 1;
+        item.textMesh.renderOrder = baseOrder + 2;
+
+        const finalOpacity = cardsEntranceOpacity * Math.max(0, 1 - outroFactor * 1.5);
+        const vel = velocity * 6.5;
+
+        [item.cardMesh, item.textMesh, item.playMesh].forEach((mesh) => {
+          mesh.material.uniforms.uVelocity.value = vel;
+          mesh.material.uniforms.uFocus.value = focus;
+          mesh.material.uniforms.uOpacity.value = finalOpacity;
+        });
+      });
+
+      renderer.render(scene, camera);
+    }
+
+    window.onload = function () {
+      animate();
+    };
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
 </body>
 </html>
