@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio — 3D Interactive Operations Showcase</title>
+  <title>HaroldBreint Portfolio — 3D Interactive Operations Showcase</title>
+  <meta name="description" content="HaroldBreint Portfolio — a 3D interactive showcase of 12 warehouse and operations systems.">
+  <meta property="og:title" content="HaroldBreint Portfolio">
+  <meta property="og:description" content="Explore 12 practical warehouse and operations systems by HaroldBreint.">
+  <meta name="theme-color" content="#26392e">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,9 +34,34 @@
 
     /* Top-Left Brand Title */
     .brand-logo {
-      position: fixed; top: 36px; left: 42px; z-index: 20;
-      font-size: 13px; font-weight: 700; line-height: 1.15; letter-spacing: 0.3px;
+      position: fixed; top: 28px; left: 34px; z-index: 20;
+      display: flex; align-items: center; gap: 11px;
       color: #f4f3ef; pointer-events: none;
+    }
+    .brand-monogram {
+      position: relative; width: 42px; height: 42px; flex: 0 0 42px;
+      display: grid; place-items: center; overflow: hidden;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #536c52 0%, #26392e 72%, #1c2b22 100%);
+      border: 1px solid rgba(244, 243, 239, 0.34);
+      box-shadow: 0 8px 24px rgba(8, 14, 9, 0.26), inset 0 1px 0 rgba(255,255,255,0.12);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px; font-weight: 800; letter-spacing: -1.8px;
+      color: #f4f3ef;
+    }
+    .brand-monogram::after {
+      content: ''; position: absolute; bottom: 5px; left: 50%;
+      transform: translateX(-50%); width: 17px; height: 2px;
+      border-radius: 99px; background: #ee7a50;
+    }
+    .brand-wordmark {
+      display: flex; flex-direction: column; gap: 4px;
+      font-size: 11px; font-weight: 800; line-height: 1;
+      letter-spacing: 1.8px;
+    }
+    .brand-wordmark small {
+      font-size: 8px; font-weight: 600; letter-spacing: 2.6px;
+      color: rgba(244, 243, 239, 0.66);
     }
 
     /* Giant Serif Background Title behind 3D Centerpiece */
@@ -754,13 +786,16 @@
 
   <div class="vignette"></div>
 
-  <div class="brand-logo">My<br>Portfolio</div>
+  <div class="brand-logo" aria-label="HaroldBreint Portfolio">
+    <span class="brand-monogram" aria-hidden="true">HB</span>
+    <span class="brand-wordmark">HAROLDBREINT<small>PORTFOLIO</small></span>
+  </div>
 
   <!-- Top-Right Minimal Editorial Index Trigger -->
   <button type="button" class="guide-trigger" id="guideTriggerBtn" onclick="openIndexModal()" aria-label="Open All 12 Projects Index">Index</button>
 
   <div class="hero-bg-title" id="heroBgTitle">
-    My
+    HaroldBreint
     <span class="line-2">Portfolio</span>
   </div>
 
@@ -813,14 +848,14 @@
 
   <div class="outro-panel" id="outroPanel">
     <h2>Operational Systems</h2>
-    <p>11 warehouse systems focused on faster QC, RR and RTS sorting, equipment management, agent productivity, WMS lookups, and task monitoring.</p>
+    <p>12 warehouse and operations systems focused on faster QC, RR and RTS sorting, equipment management, agent productivity, WMS lookups, and task monitoring.</p>
     <div class="outro-actions">
       <a href="#" onclick="resetTimeline(event)">Back to Project 01</a>
       <a href="#" class="outro-guide-link" onclick="openIndexModal(event)">View All 12 Projects</a>
     </div>
   </div>
 
-  <!-- 1. PORTFOLIO INDEX MODAL (ALL 11 SYSTEMS) -->
+  <!-- 1. PORTFOLIO INDEX MODAL (ALL 12 SYSTEMS) -->
   <div class="editorial-modal-backdrop" id="indexModal" role="dialog" aria-modal="true" aria-labelledby="indexModalTitle" onclick="handleBackdropClick(event, 'index')">
     <div class="guide-modal-panel" onclick="event.stopPropagation()">
       <div class="guide-modal-header">
