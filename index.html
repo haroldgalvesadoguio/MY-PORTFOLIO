@@ -722,7 +722,7 @@
   </div>
 
   <div class="ui-bottom" id="uiBottom">
-    <div class="timeline-tag" id="timelineTag">PROJECT 01 / 11 • QC SPEED</div>
+    <div class="timeline-tag" id="timelineTag">PROJECT 01 / 12 • QC SPEED</div>
     <div class="month-label" id="monthLabel">SBS QC Remarks</div>
   </div>
 
@@ -743,7 +743,7 @@
     <p>11 warehouse systems focused on faster QC, RR and RTS sorting, equipment management, agent productivity, WMS lookups, and task monitoring.</p>
     <div class="outro-actions">
       <a href="#" onclick="resetTimeline(event)">Back to Project 01</a>
-      <a href="#" class="outro-guide-link" onclick="openIndexModal(event)">View All 11 Projects</a>
+      <a href="#" class="outro-guide-link" onclick="openIndexModal(event)">View All 12 Projects</a>
     </div>
   </div>
 
@@ -788,7 +788,7 @@
       <!-- Right Column: Full Title, Description, Highlights, Wave Breakdown & Navigation -->
       <div class="detail-info-col editorial-scroll">
         <div class="detail-info-top">
-          <div class="detail-badge" id="detailBadge"><span class="accent-dot"></span>PROJECT 01 / 11 • QC SPEED</div>
+          <div class="detail-badge" id="detailBadge"><span class="accent-dot"></span>PROJECT 01 / 12 • QC SPEED</div>
           <button type="button" class="modal-close-btn" onclick="closeDetailModal()" aria-label="Close Project Detail">&times;</button>
         </div>
 
@@ -813,7 +813,7 @@
             <button type="button" class="editorial-pill-btn" onclick="navigateDetailProject(-1)">← Prev Project</button>
             <button type="button" class="editorial-pill-btn" onclick="navigateDetailProject(1)">Next Project →</button>
           </div>
-          <button type="button" class="editorial-pill-btn accent" onclick="transitionToIndexModal()">All 11 Projects</button>
+          <button type="button" class="editorial-pill-btn accent" onclick="transitionToIndexModal()">All 12 Projects</button>
         </div>
       </div>
     </div>
@@ -2149,7 +2149,7 @@
 
       const clampedIdx = Math.min(projects.length - 1, Math.max(0, Math.round(currentProgress)));
       const activeProj = projects[clampedIdx];
-      timelineTag.textContent = `PROJECT ${activeProj.num} / 11 • ${activeProj.tag}`;
+      timelineTag.textContent = `PROJECT ${activeProj.num} / 12 • ${activeProj.tag}`;
       monthLabel.textContent = activeProj.shortTitle;
       const barPct = Math.max(0, Math.min(100, (currentProgress / (projects.length - 1)) * 100));
       progressFill.style.width = `${barPct}%`;
