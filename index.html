@@ -630,6 +630,79 @@
       white-space: nowrap;
     }
 
+    /* Actual project screenshots and recorded demos */
+    .detail-project-media {
+      margin: 4px 0 22px; padding: 16px;
+      border-radius: 13px;
+      background: rgba(24, 32, 23, 0.42);
+      border: 1px solid rgba(244, 243, 239, 0.13);
+    }
+    .detail-project-media-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 13px;
+    }
+    .detail-project-media-title {
+      font-size: 10px; font-weight: 800; letter-spacing: 1.8px;
+      text-transform: uppercase; color: rgba(244, 243, 239, 0.94);
+    }
+    .detail-project-media-count {
+      font-size: 9px; letter-spacing: 1px; color: rgba(244, 243, 239, 0.55);
+    }
+    .detail-project-media-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .detail-project-shot {
+      display: block; width: 100%; padding: 0; overflow: hidden;
+      position: relative; aspect-ratio: 16 / 10;
+      border-radius: 9px; border: 1px solid rgba(244, 243, 239, 0.2);
+      background: rgba(0, 0, 0, 0.25); cursor: zoom-in;
+    }
+    .detail-project-shot img {
+      width: 100%; height: 100%; display: block; object-fit: cover;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+    .detail-project-shot:hover img { transform: scale(1.035); opacity: 0.88; }
+    .detail-project-video { margin-top: 16px; }
+    .detail-project-video-label {
+      margin-bottom: 9px; font-size: 9px; font-weight: 800;
+      letter-spacing: 1.7px; text-transform: uppercase;
+      color: rgba(244, 243, 239, 0.72);
+    }
+    .detail-project-video video {
+      display: block; width: 100%; max-height: 390px;
+      border-radius: 10px; background: #090d09;
+      border: 1px solid rgba(244, 243, 239, 0.16);
+    }
+    .media-lightbox {
+      position: fixed; inset: 0; z-index: 120;
+      display: flex; align-items: center; justify-content: center;
+      padding: 48px 24px 24px;
+      background: rgba(4, 7, 4, 0.94);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .media-lightbox.open {
+      opacity: 1; visibility: visible; pointer-events: auto;
+    }
+    .media-lightbox img {
+      display: block; max-width: 94vw; max-height: 88vh;
+      width: auto; height: auto; object-fit: contain;
+      border-radius: 8px; box-shadow: 0 24px 80px rgba(0,0,0,.55);
+    }
+    .media-lightbox-close {
+      position: absolute; top: 18px; right: 22px;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(244, 243, 239, 0.1);
+      color: #fff; border: 1px solid rgba(255,255,255,.24);
+      font-size: 25px; cursor: pointer;
+    }
+    @media (max-width: 520px) {
+      .detail-project-media { padding: 12px; }
+      .detail-project-media-grid { gap: 7px; }
+      .media-lightbox { padding: 48px 10px 12px; }
+    }
+
     .detail-footer-nav {
       margin-top: auto; padding-top: 18px;
       border-top: 1px solid rgba(244, 243, 239, 0.12);
@@ -808,6 +881,8 @@
           </table>
         </div>
 
+        <section class="detail-project-media" id="detailProjectMedia" aria-label="Project screenshots and demo video"></section>
+
         <div class="detail-footer-nav">
           <div class="detail-nav-group">
             <button type="button" class="editorial-pill-btn" onclick="navigateDetailProject(-1)">← Prev Project</button>
@@ -817,6 +892,11 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="media-lightbox" id="mediaLightbox" role="dialog" aria-modal="true" aria-label="Project screenshot preview" onclick="closeMediaLightbox(event)">
+    <button class="media-lightbox-close" type="button" aria-label="Close screenshot preview" onclick="closeMediaLightbox(event)">&times;</button>
+    <img id="mediaLightboxImage" alt="Project screenshot preview">
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1459,7 +1539,7 @@
       return tex;
     }
 
-    // 5. DATA & INITIALIZATION — ALL 11 PORTFOLIO PROJECTS
+    // 5. DATA & INITIALIZATION — ALL 12 PORTFOLIO PROJECTS
     const projects = [
       {
         num: '01', shortTitle: 'SBS QC Remarks', fullTitle: 'SBS QC REMARKS',
@@ -1674,6 +1754,23 @@
       'assets/previews/sku-finder.webp',
       'assets/previews/cr-tasking-monitoring.webp',
       'assets/previews/rtn-osn-finder.webp',
+      'assets/previews/all-in-one-tracker.webp',
+    ];
+
+    // Actual portfolio media: screenshots and demo videos for every project.
+    const projectMedia = [
+      { images: ['assets/projects/01-sbs-qc-remarks/screenshot-01.webp','assets/projects/01-sbs-qc-remarks/screenshot-02.webp'], video: 'assets/projects/01-sbs-qc-remarks/demo.mp4' },
+      { images: ['assets/projects/02-rr-scanning-monitoring/screenshot-01.webp','assets/projects/02-rr-scanning-monitoring/screenshot-02.webp'], video: 'assets/projects/02-rr-scanning-monitoring/demo.mp4' },
+      { images: ['assets/projects/03-equipment-management/screenshot-01.webp'], video: 'assets/projects/03-equipment-management/demo.mp4' },
+      { images: ['assets/projects/04-prod-management/screenshot-01.webp'], video: 'assets/projects/04-prod-management/demo.mp4' },
+      { images: ['assets/projects/05-file-merger/screenshot-01.webp','assets/projects/05-file-merger/screenshot-02.webp'], video: 'assets/projects/05-file-merger/demo.mp4' },
+      { images: ['assets/projects/06-done-qc-dispute-sorting/screenshot-01.webp','assets/projects/06-done-qc-dispute-sorting/screenshot-02.webp','assets/projects/06-done-qc-dispute-sorting/screenshot-03.webp','assets/projects/06-done-qc-dispute-sorting/screenshot-04.webp','assets/projects/06-done-qc-dispute-sorting/screenshot-05.webp'], video: 'assets/projects/06-done-qc-dispute-sorting/demo.mp4' },
+      { images: ['assets/projects/07-rts-sorting/screenshot-01.webp'], video: 'assets/projects/07-rts-sorting/demo.mp4' },
+      { images: ['assets/projects/08-centralized-disposition/screenshot-01.webp','assets/projects/08-centralized-disposition/screenshot-02.webp','assets/projects/08-centralized-disposition/screenshot-03.webp','assets/projects/08-centralized-disposition/screenshot-04.webp','assets/projects/08-centralized-disposition/screenshot-05.webp'], video: 'assets/projects/08-centralized-disposition/demo.mp4' },
+      { images: ['assets/projects/09-sku-finder/screenshot-01.webp'], video: 'assets/projects/09-sku-finder/demo.mp4' },
+      { images: ['assets/projects/10-cr-tasking-activity-monitoring/screenshot-01.webp','assets/projects/10-cr-tasking-activity-monitoring/screenshot-02.webp'], video: 'assets/projects/10-cr-tasking-activity-monitoring/demo.mp4' },
+      { images: ['assets/projects/11-rtn-osn-finder/screenshot-01.webp','assets/projects/11-rtn-osn-finder/screenshot-02.webp'], video: 'assets/projects/11-rtn-osn-finder/demo.mp4' },
+      { images: ['assets/projects/12-all-in-one-tracker/screenshot-01.webp'], video: 'assets/projects/12-all-in-one-tracker/demo.mp4' }
     ];
 
     const cardGroups = [];
@@ -1931,6 +2028,54 @@
       tabBtns.forEach((btn, idx) => btn.classList.toggle('active', idx === waveIdx));
     }
 
+    function renderProjectMedia(index) {
+      const wrap = document.getElementById('detailProjectMedia');
+      const item = projects[index];
+      const media = projectMedia[index];
+      if (!wrap || !media) return;
+
+      const shots = media.images.map((src, shotIndex) => `
+        <button class="detail-project-shot" type="button"
+          aria-label="Open screenshot ${shotIndex + 1} for ${item.fullTitle}"
+          onclick="openMediaLightbox('${src}', '${item.fullTitle} — Screenshot ${shotIndex + 1}')">
+          <img src="${src}" alt="${item.fullTitle} screenshot ${shotIndex + 1}" loading="lazy">
+        </button>
+      `).join('');
+
+      const videoMarkup = media.video ? `
+        <div class="detail-project-video">
+          <div class="detail-project-video-label">WATCH PROJECT DEMO</div>
+          <video controls playsinline preload="metadata" poster="${media.images[0] || ''}">
+            <source src="${media.video}" type="video/mp4">
+            Your browser does not support embedded video.
+          </video>
+        </div>
+      ` : '';
+
+      wrap.innerHTML = `
+        <div class="detail-project-media-head">
+          <span class="detail-project-media-title">Actual Interface &amp; Demo</span>
+          <span class="detail-project-media-count">${media.images.length} SCREENSHOTS</span>
+        </div>
+        <div class="detail-project-media-grid">${shots}</div>
+        ${videoMarkup}
+      `;
+    }
+
+    function openMediaLightbox(src, alt) {
+      const box = document.getElementById('mediaLightbox');
+      const image = document.getElementById('mediaLightboxImage');
+      image.src = src;
+      image.alt = alt || 'Project screenshot';
+      box.classList.add('open');
+    }
+
+    function closeMediaLightbox(event) {
+      const box = document.getElementById('mediaLightbox');
+      if (event && event.target !== box && !event.target.classList.contains('media-lightbox-close')) return;
+      box.classList.remove('open');
+    }
+
     function renderDetailModal(index) {
       activeProjectIndex = (index + projects.length) % projects.length;
       const item = projects[activeProjectIndex];
@@ -1981,6 +2126,8 @@
       } else {
         wavesWrap.style.display = 'none';
       }
+
+      renderProjectMedia(activeProjectIndex);
     }
 
     function openDetailModal(index) {
@@ -2029,6 +2176,10 @@
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (document.getElementById('mediaLightbox').classList.contains('open')) {
+          closeMediaLightbox();
+          return;
+        }
         if (document.getElementById('detailModal').classList.contains('open')) closeDetailModal();
         if (document.getElementById('indexModal').classList.contains('open')) closeIndexModal();
         return;
