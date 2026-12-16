@@ -684,7 +684,7 @@
   <div class="brand-logo">My<br>Portfolio</div>
 
   <!-- Top-Right Minimal Editorial Index Trigger -->
-  <button type="button" class="guide-trigger" id="guideTriggerBtn" onclick="openIndexModal()" aria-label="Open All 11 Projects Index">Index</button>
+  <button type="button" class="guide-trigger" id="guideTriggerBtn" onclick="openIndexModal()" aria-label="Open All 12 Projects Index">Index</button>
 
   <div class="hero-bg-title" id="heroBgTitle">
     My
@@ -753,7 +753,7 @@
       <div class="guide-modal-header">
         <div>
           <div class="modal-eyebrow"><span class="accent-dot"></span>Portfolio Directory</div>
-          <h2 class="guide-modal-title" id="indexModalTitle">All 11 Operational Systems</h2>
+          <h2 class="guide-modal-title" id="indexModalTitle">All 12 Operational Systems</h2>
         </div>
         <button type="button" class="modal-close-btn" onclick="closeIndexModal()" aria-label="Close Index">&times;</button>
       </div>
@@ -1639,6 +1639,27 @@
           { v: 'Unreadable', l: 'Label Condition' }, { v: 'Unscannable', l: 'Parcel Condition' }
         ]
       }
+      ,{
+        num: '12', shortTitle: 'ALL-IN-ONE TRACKER', fullTitle: 'ALL-IN-ONE TRACKER',
+        lines: ['ALL-IN-ONE', 'Tracker'], tag: 'MULTI-WORKFLOW SORTING',
+        c1: '#3d5965', c2: '#1e303b', kpiVal: '1K+ DAILY', kpiSub: 'Done QC • APPCOM • LOSS • RTS',
+        bars: [82, 91, 88, 96, 93, 100],
+        summary: 'An all-in-one sorting and monitoring system built for high-volume warehouse operations. It supports Done QC, APPCOM, LOSS, and RTS workflows, with more than 1,000 Done QC parcels handled daily.',
+        highlights: ['DONE QC: 1,000+ parcels sorted daily', 'APPCOM Damage: 3,676 parcels across 122 crates', 'APPCOM Good: 1,663 parcels across 45 crates', 'LOSS Damage: 51 parcels across 1 crate', 'RTS: 7,000+ parcels processed; operations are ongoing'],
+        stats: [
+          { v: '1,000+', l: 'Done QC · Daily' }, { v: '5,339', l: 'APPCOM + LOSS Parcels' },
+          { v: '7,000+', l: 'RTS Parcels · Ongoing' }, { v: '4 Workflows', l: 'Sorting & Monitoring' }
+        ],
+        waves: [
+          { label: 'Sorting Accomplishments', title: 'ALL-IN-ONE TRACKER · Sorting Summary', total: '10,678+ Parcels / Daily & Cumulative Metrics', rows: [
+            { name: 'Done QC', val: '1,000+ parcels daily' },
+            { name: 'APPCOM Damage', val: '3,676 parcels · 122 crates' },
+            { name: 'APPCOM Good', val: '1,663 parcels · 45 crates' },
+            { name: 'LOSS Damage', val: '51 parcels · 1 crate' },
+            { name: 'RTS', val: '7,000+ parcels · ongoing' }
+          ] }
+        ]
+      }
     ];
 
     const previewImages = [
@@ -1652,7 +1673,8 @@
       'assets/previews/centralized-disposition.webp',
       'assets/previews/sku-finder.webp',
       'assets/previews/cr-tasking-monitoring.webp',
-      'assets/previews/rtn-osn-finder.webp'
+      'assets/previews/rtn-osn-finder.webp',
+      'assets/previews/all-in-one-tracker.webp'
     ];
 
     const cardGroups = [];
@@ -1936,7 +1958,7 @@
         <div class="detail-stage-bar" style="height: ${Math.max(20, Math.round(h * 0.28))}px;"></div>
       `).join('');
 
-      document.getElementById('detailBadge').innerHTML = `<span class="accent-dot"></span>PROJECT ${item.num} / 11 • ${item.tag}`;
+      document.getElementById('detailBadge').innerHTML = `<span class="accent-dot"></span>PROJECT ${item.num} / 12 • ${item.tag}`;
       document.getElementById('detailHeadline').textContent = item.fullTitle;
       document.getElementById('detailNarrative').textContent = item.summary;
 
