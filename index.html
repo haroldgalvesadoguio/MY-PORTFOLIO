@@ -517,7 +517,7 @@ const previewImages = [
         return '<article class="project-card" style="--cover-a:' + project.c1 + ';--cover-b:' + project.c2 + '">' +
           '<div class="project-cover">' +
             '<div class="cover-fallback">' + escapeHTML(project.shortTitle) + '</div>' +
-            '<img src="' + escapeHTML(cover) + '" alt="' + escapeHTML(project.fullTitle) + ' interface preview" loading="lazy" onerror="this.style.display=\'none\'">' +
+            '<img src="' + escapeHTML(cover) + '" alt="' + escapeHTML(project.fullTitle) + ' interface preview" loading="lazy" onerror="this.style.display=\'none\';this.previousElementSibling.style.display=\'grid\'">' +
             '<span class="cover-number">PROJECT ' + project.num + '</span>' +
           '</div>' +
           '<div class="project-content">' +
