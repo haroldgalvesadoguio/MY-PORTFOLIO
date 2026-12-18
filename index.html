@@ -591,6 +591,20 @@
       color: rgba(244, 243, 239, 0.84);
       margin-bottom: 18px;
     }
+    .detail-authorship {
+      display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+      margin: -4px 0 19px; padding: 10px 12px;
+      border: 1px solid rgba(238, 77, 45, 0.28);
+      border-left: 3px solid #ee7a50;
+      border-radius: 8px;
+      background: rgba(238, 77, 45, 0.08);
+      color: rgba(244, 243, 239, 0.9);
+      font-size: 11px; line-height: 1.55;
+    }
+    .detail-authorship-label {
+      color: #f0a181; font-size: 8px; font-weight: 800;
+      letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap;
+    }
     .detail-highlights {
       list-style: none; display: flex; flex-direction: column; gap: 8px;
       margin-bottom: 20px;
@@ -902,6 +916,10 @@
 
         <h2 class="detail-headline" id="detailHeadline">SBS QC Remarks</h2>
         <p class="detail-narrative" id="detailNarrative"></p>
+        <div class="detail-authorship" id="detailAuthorship" style="display: none;">
+          <span class="detail-authorship-label">Original idea · Solo developed</span>
+          <span id="detailAuthorshipText"></span>
+        </div>
 
         <ul class="detail-highlights" id="detailHighlights"></ul>
 
@@ -1579,6 +1597,7 @@
       {
         num: '01', shortTitle: 'SBS QC Remarks', fullTitle: 'SBS QC REMARKS',
         lines: ['SBS QC', 'Remarks'], tag: 'QC SPEED', c1: '#44584c', c2: '#6b8274',
+        authorship: 'Original idea and concept by HaroldBreint. Independently designed and developed.',
         kpiVal: 'Fast QC', kpiSub: 'Quality Control Remarks Workflow', bars: [58, 76, 92, 84, 96, 88],
         summary: 'A focused quality-control remarks tool built to make QC checks faster and keep the review workflow efficient.',
         highlights: ['Makes QC faster', 'Purpose-built for the QC remarks workflow'],
@@ -1590,6 +1609,7 @@
       {
         num: '02', shortTitle: 'RR Scanning × Monitoring', fullTitle: 'RR SCANNING × MONITORING',
         lines: ['RR Scanning', '× Monitoring'], tag: 'SORT & MONITOR', c1: '#355464', c2: '#1f3644',
+        authorship: 'Original idea and concept by HaroldBreint. Independently designed and developed.',
         kpiVal: 'RR Workflow', kpiSub: 'Scanning, Sorting & Own Monitoring', bars: [64, 82, 74, 95, 89, 98],
         summary: 'Combines RR parcel scanning and sorting with its own monitoring workspace, helping the team process return parcels faster while keeping the operation visible.',
         highlights: ['Makes RR scanning and sorting faster', 'Includes a dedicated monitoring view for the RR workflow'],
@@ -2140,6 +2160,16 @@
       document.getElementById('detailBadge').innerHTML = `<span class="accent-dot"></span>PROJECT ${item.num} / 12 • ${item.tag}`;
       document.getElementById('detailHeadline').textContent = item.fullTitle;
       document.getElementById('detailNarrative').textContent = item.summary;
+
+      const authorshipWrap = document.getElementById('detailAuthorship');
+      const authorshipText = document.getElementById('detailAuthorshipText');
+      if (item.authorship) {
+        authorshipText.textContent = item.authorship;
+        authorshipWrap.style.display = 'flex';
+      } else {
+        authorshipText.textContent = '';
+        authorshipWrap.style.display = 'none';
+      }
 
       document.getElementById('detailHighlights').innerHTML = item.highlights.map((hl) => `<li>${hl}</li>`).join('');
 
