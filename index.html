@@ -301,6 +301,51 @@
       color: #ffffff;
       border-bottom-color: #ee4d2d;
     }
+    .outro-thanks {
+      margin: 0 0 22px;
+      padding: 14px 15px 13px;
+      border: 1px solid rgba(244, 243, 239, 0.16);
+      border-radius: 10px;
+      background: rgba(244, 243, 239, 0.055);
+      backdrop-filter: blur(8px);
+    }
+    .outro-thanks-label {
+      margin-bottom: 8px;
+      color: #e9a083;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2.1px;
+      text-transform: uppercase;
+    }
+    .outro-thanks-copy {
+      margin-bottom: 12px !important;
+      color: rgba(244, 243, 239, 0.78) !important;
+      font-size: 11px !important;
+      line-height: 1.6 !important;
+    }
+    .outro-thanks-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 14px;
+      row-gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .outro-thanks-list li {
+      color: rgba(244, 243, 239, 0.94);
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    @media (max-height: 760px) {
+      .outro-panel {
+        max-height: calc(100vh - 92px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(244, 243, 239, 0.28) transparent;
+      }
+    }
 
     /* Top-Right Minimal Guide Trigger (Matches Brand Logo Scale & Aesthetic) */
     .guide-trigger {
@@ -863,6 +908,20 @@
   <div class="outro-panel" id="outroPanel">
     <h2>Operational Systems</h2>
     <p>12 warehouse and operations systems focused on faster QC, RR and RTS sorting, equipment management, agent productivity, WMS lookups, and task monitoring.</p>
+
+    <div class="outro-thanks">
+      <div class="outro-thanks-label">Special Thanks</div>
+      <p class="outro-thanks-copy">Thank you for the help, ideas, and suggestions throughout the development of these projects.</p>
+      <ul class="outro-thanks-list">
+        <li>Grachelle Marie Clareza</li>
+        <li>John Zyrel Loba</li>
+        <li>Levy Cucao</li>
+        <li>JC</li>
+        <li>Jaqueline</li>
+        <li>Marlon</li>
+      </ul>
+    </div>
+
     <div class="outro-actions">
       <a href="#" onclick="resetTimeline(event)">Back to Project 01</a>
       <a href="#" class="outro-guide-link" onclick="openIndexModal(event)">View All 12 Projects</a>
