@@ -216,49 +216,7 @@
     }
     .ui-bottom.visible { opacity: 1; }
 
-    /* Bottom Corners */
-    .bottom-left-controls {
-      position: fixed; bottom: 34px; left: 42px; z-index: 20;
-      display: flex; align-items: center; gap: 12px;
-    }
-    .audio-btn {
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 10px; color: rgba(255,255,255,0.8); cursor: pointer;
-      background: rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(6px);
-      transition: background 0.25s ease, border-color 0.25s ease;
-    }
-    .audio-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.55);
-    }
-    .export-glb-btn {
-      height: 34px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(8px);
-      color: rgba(244, 243, 239, 0.92);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
-    }
-    .export-glb-btn:hover {
-      background: rgba(238, 77, 45, 0.28);
-      border-color: rgba(255, 255, 255, 0.6);
-      transform: translateY(-1px);
-    }
-    .export-glb-btn:active {
-      transform: translateY(0);
-    }
-
+    /* Bottom-right social links */
     .social-links {
       position: fixed; bottom: 36px; right: 42px; z-index: 20;
       display: flex; gap: 24px; font-size: 10px; font-weight: 600;
@@ -370,13 +328,6 @@
 
     /* Pointer cursor override when hovering clickable 3D card */
     body.card-hover { cursor: pointer !important; }
-
-    /* Audio active subtle glow */
-    .audio-btn.active {
-      border-color: rgba(238, 77, 45, 0.8);
-      background: rgba(238, 77, 45, 0.2);
-      color: #ffffff;
-    }
 
     /* SHARED EDITORIAL OLIVE-SAGE GLASSMORPHIC MODAL BACKDROP */
     .editorial-modal-backdrop {
@@ -893,12 +844,6 @@
     <div class="month-label" id="monthLabel">SBS QC Remarks</div>
   </div>
 
-  <!-- Bottom-Left Audio + GLB Export Controls -->
-  <div class="bottom-left-controls">
-    <div class="audio-btn" id="audioBtn" title="Toggle Ambient Audio" onclick="toggleAmbientAudio()">▶</div>
-    <button type="button" class="export-glb-btn" id="exportGlbBtn" onclick="exportShopeeGLB()">EXPORT .GLB</button>
-  </div>
-
   <div class="social-links">
     <span>FB</span>
     <span>TW</span>
@@ -1012,7 +957,6 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
 
   <script>
     // 1. SCENE, CAMERA, RENDERER
@@ -1373,43 +1317,6 @@
     centerGroup.add(shopeeIcon);
     centerGroup.rotation.y = -0.28;
     scene.add(centerGroup);
-
-    // GLB EXPORT FUNCTION
-    function exportShopeeGLB() {
-      const btn = document.getElementById('exportGlbBtn');
-      if (typeof THREE.GLTFExporter === 'undefined') {
-        btn.textContent = 'EXPORTER UNAVAILABLE';
-        setTimeout(() => { btn.textContent = 'EXPORT .GLB'; }, 2200);
-        return;
-      }
-
-      btn.textContent = 'EXPORTING...';
-      try {
-        const exporter = new THREE.GLTFExporter();
-        exporter.parse(
-          centerGroup,
-          (result) => {
-            const blob = new Blob([result], { type: 'model/gltf-binary' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.style.display = 'none';
-            link.href = url;
-            link.download = 'shopee-3d-icon.glb';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            btn.textContent = 'EXPORTED .GLB';
-            setTimeout(() => { btn.textContent = 'EXPORT .GLB'; }, 2000);
-          },
-          { binary: true }
-        );
-      } catch (err) {
-        console.error('GLB Export Error:', err);
-        btn.textContent = 'EXPORT FAILED';
-        setTimeout(() => { btn.textContent = 'EXPORT .GLB'; }, 2200);
-      }
-    }
 
     // 3. CUSTOM SHADERS
     // Shared Vertex Shader para parehong kumukurba sa velocity ang card at floating text!
@@ -2053,7 +1960,7 @@
 
     window.addEventListener('pointerdown', (e) => {
       if (!hasExplored || isModalOpen) return;
-      if (e.target.closest('button, a, .bottom-left-controls, .social-links, .outro-panel, .editorial-modal-backdrop')) return;
+      if (e.target.closest('button, a, .social-links, .outro-panel, .editorial-modal-backdrop')) return;
       isDragging = true;
       startX = e.clientX;
       startY = e.clientY;
@@ -2343,75 +2250,6 @@
         }
       }
     });
-
-    // 6C. SUBTLE AMBIENT WEB AUDIO API HARMONIC DRONE / PAD TOGGLE
-    let audioCtx = null;
-    let ambientMasterGain = null;
-    let ambientOscillators = [];
-    let isAmbientPlaying = false;
-
-    function toggleAmbientAudio() {
-      const btn = document.getElementById('audioBtn');
-      try {
-        if (!isAmbientPlaying) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!audioCtx) {
-            audioCtx = new AudioContextClass();
-          }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-          }
-
-          ambientMasterGain = audioCtx.createGain();
-          ambientMasterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-          ambientMasterGain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 1.4);
-
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(420, audioCtx.currentTime);
-
-          ambientMasterGain.connect(filter);
-          filter.connect(audioCtx.destination);
-
-          // Warm editorial harmonic chord (D2, A2, F#3, A3)
-          const freqs = [73.42, 110.0, 185.0, 220.0];
-          ambientOscillators = freqs.map((freq, idx) => {
-            const osc = audioCtx.createOscillator();
-            osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            const oscGain = audioCtx.createGain();
-            oscGain.gain.setValueAtTime(idx < 2 ? 0.35 : 0.14, audioCtx.currentTime);
-            osc.connect(oscGain);
-            oscGain.connect(ambientMasterGain);
-            osc.start();
-            return osc;
-          });
-
-          isAmbientPlaying = true;
-          btn.textContent = '❚❚';
-          btn.classList.add('active');
-        } else {
-          if (ambientMasterGain && audioCtx) {
-            ambientMasterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-            ambientMasterGain.gain.setValueAtTime(Math.max(0.0001, ambientMasterGain.gain.value), audioCtx.currentTime);
-            ambientMasterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
-          }
-          const oldOscs = ambientOscillators;
-          ambientOscillators = [];
-          setTimeout(() => {
-            oldOscs.forEach((osc) => {
-              try { osc.stop(); osc.disconnect(); } catch (_) {}
-            });
-          }, 550);
-
-          isAmbientPlaying = false;
-          btn.textContent = '▶';
-          btn.classList.remove('active');
-        }
-      } catch (err) {
-        console.error('Ambient Audio Error:', err);
-      }
-    }
 
     // 7. ANIMATION LOOP
     const timelineTag = document.getElementById('timelineTag');
